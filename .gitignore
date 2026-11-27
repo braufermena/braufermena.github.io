@@ -1,0 +1,11 @@
+# Solo se publica la página. Esto se queda en tu computadora:
+referencias/
+versiones/
+brief-*.md
+PRODUCT.md
+index-anterior.html
+skills-lock.json
+.agents/
+.claude/
+.impeccable/
+__pycache__/

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "armaf-odyssey-mandarin-sky",
+    "nombre": "Odyssey Mandarin Sky",
+    "marca": "Armaf",
+    "genero": "Hombre",
+    "notas": ["Mandarina", "Jengibre", "Ámbar"],
+    "precio5": 89,
+    "precio10": 149,
+    "foto": "img/armaf-odyssey-mandarin-sky.webp",
+    "disponible": true
+  },
+  {
+    "id": "lattafa-yara",
+    "nombre": "Yara",
+    "marca": "Lattafa",
+    "genero": "Mujer",
+    "notas": ["Orquídea", "Frutas tropicales", "Vainilla"],
+    "precio5": 79,
+    "precio10": 139,
+    "foto": "img/lattafa-yara-edp.webp",
+    "disponible": true
+  },
+  {
+    "id": "lattafa-atheeri",
+    "nombre": "Atheeri",
+    "marca": "Lattafa",
+    "genero": "Unisex",
+    "notas": ["Azafrán", "Rosa", "Ámbar"],
+    "precio5": 85,
+    "precio10": 145,
+    "foto": "img/lattafa-atheeri-edp.webp",
+    "disponible": true
+  },
+  {
+    "id": "lattafa-khamrah",
+    "nombre": "Khamrah",
+    "marca": "Lattafa",
+    "genero": "Unisex",
+    "notas": ["Canela", "Dátiles", "Vainilla"],
+    "precio5": 95,
+    "precio10": 165,
+    "foto": "img/lattafa-khamrah.webp",
+    "disponible": false
+  }
+]
