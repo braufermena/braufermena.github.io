@@ -228,7 +228,7 @@
           '<input type="search" placeholder="Busca por nombre, marca o nota" autocomplete="off"></label>' +
         '<div class="cc-chips" role="group" aria-label="Tipo de perfume">' +
           '<button type="button" class="cc-chip" data-tipo="" aria-pressed="true">Todos</button>' +
-          TIPOS.map(function (t) { return '<button type="button" class="cc-chip" data-tipo="' + t + '" aria-pressed="false">' + (t === "Árabe" ? "Árabes" : t) + "</button>"; }).join("") +
+          TIPOS.filter(function (t) { return P.some(function (x) { return x.tipo === t; }); }).map(function (t) { return '<button type="button" class="cc-chip" data-tipo="' + t + '" aria-pressed="false">' + (t === "Árabe" ? "Árabes" : t) + "</button>"; }).join("") +
         "</div>" +
         '<div class="cc-selects">' +
           '<label><span>Para</span><select data-f="genero"><option value="">Todos</option><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></label>' +

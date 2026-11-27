@@ -96,6 +96,7 @@
 .cc-vacio { padding: 2rem 0; color: var(--cc-suave); }
 .cc-vacio a { color: var(--cc-texto); font-weight: 600; }
 .cc-masbox { display: flex; justify-content: center; margin-top: 1.8rem; }
+.cc-masbox[hidden] { display: none; }
 .cc-mas { font: inherit; font-size: 14px; font-weight: 600; min-height: 3rem; padding: 0 1.6rem; cursor: pointer; color: var(--cc-texto); background: transparent; border: 1px solid var(--cc-texto); border-radius: var(--cc-radio-control); }
 .cc-mas:hover { background: var(--cc-texto); color: var(--cc-superficie); }
 .cc-actualizado { margin: 1.4rem 0 0; font-size: 12px; color: var(--cc-suave); text-align: center; }

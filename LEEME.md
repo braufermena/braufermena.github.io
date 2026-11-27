@@ -90,7 +90,7 @@ Todo vive en la carpeta `catalogo/`:
 
 | Archivo | Qué es |
 |---|---|
-| `productos.js` | Los 160 perfumes con precios, mayoreo, notas y estado. Lo leen todas las páginas. |
+| `productos.js` | Los perfumes en stock (23 al 27 nov 2026) con precios, mayoreo, notas y estado. Lo leen todas las páginas. |
 | `productos.json` | El archivo original de tu catálogo (de aquí se generó `productos.js`). |
 | `img/` | Una foto por perfume en WebP, nombrada con su `id`. |
 | `catalogo.js` | El buscador, filtros, fichas, el carrito y los botones de WhatsApp. |
