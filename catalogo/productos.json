@@ -3,10 +3,11 @@
     "tienda": "Essence & Co",
     "actualizado": "2026-11-27",
     "moneda": "MXN",
-    "total": 23,
+    "total": 53,
     "disponibles": 23,
     "preventa": 0,
-    "agotados": 0
+    "agotados": 0,
+    "sobre_pedido": 30
   },
   "productos": [
     {
@@ -55,7 +56,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/afnan-9-am-dive-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-club-de-nuit-extrait-de-parfum",
@@ -104,7 +106,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/armaf-club-de-nuit-extrait-de-parfum.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-mandarin-sky-elixir-limited-edition",
@@ -153,7 +156,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/armaf-mandarin-sky-elixir-limited-edition.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-odyssey-bahamas-tropical",
@@ -201,7 +205,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/armaf-odyssey-bahamas-tropical.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-odyssey-lichi-lush-edp",
@@ -249,7 +254,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/armaf-odyssey-lichi-lush-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-odyssey-mandarin-sky",
@@ -298,7 +304,8 @@
       "se_parece_a": "Scandal Pour Homme (Jean Paul Gaultier)",
       "nuevo": false,
       "imagen": "imagenes/armaf-odyssey-mandarin-sky.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-odyssey-mega",
@@ -347,7 +354,8 @@
       "se_parece_a": "Megamare (Orto Parisi)",
       "nuevo": true,
       "imagen": "imagenes/armaf-odyssey-mega.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "armaf-yum-yum",
@@ -396,7 +404,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/armaf-yum-yum.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "bharara-rome-extradose-pour-femme",
@@ -445,7 +454,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/bharara-rome-extradose-pour-femme.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "calvin-klein-eternity-edp",
@@ -493,7 +503,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/calvin-klein-eternity-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "dolce-gabbana-light-blue-edt-tester",
@@ -541,7 +552,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/dolce-gabbana-light-blue-edt-tester.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "emporio-armani-stronger-with-you-edt",
@@ -590,7 +602,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/emporio-armani-stronger-with-you-edt.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "hollister-festival-nite-edp-women",
@@ -639,7 +652,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/hollister-festival-nite-edp-women.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "lacoste-l-12-12-blanc-edt",
@@ -688,7 +702,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/lacoste-l-12-12-blanc-edt.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "lattafa-yara-candy-edp",
@@ -735,7 +750,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/lattafa-yara-candy-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "lattafa-yara-edp",
@@ -783,7 +799,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/lattafa-yara-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "maison-alhambra-jean-lowe-azure",
@@ -831,7 +848,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/maison-alhambra-jean-lowe-azure.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "montblanc-legend-red-edp",
@@ -880,7 +898,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/montblanc-legend-red-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "moschino-toy-2-pearl",
@@ -929,7 +948,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/moschino-toy-2-pearl.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "paris-hilton-just-me-edp",
@@ -978,7 +998,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/paris-hilton-just-me-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "perry-ellis-360-very-blue-edt",
@@ -1026,7 +1047,8 @@
       "se_parece_a": "",
       "nuevo": false,
       "imagen": "imagenes/perry-ellis-360-very-blue-edt.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "rasasi-hawas-ice-edp",
@@ -1074,7 +1096,8 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": "imagenes/rasasi-hawas-ice-edp.jpg",
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
     },
     {
       "id": "versace-eros-flame-edp",
@@ -1122,7 +1145,1734 @@
       "se_parece_a": "",
       "nuevo": true,
       "imagen": null,
-      "imagen_url_respaldo": null
+      "imagen_url_respaldo": null,
+      "entrega": "stock"
+    },
+    {
+      "id": "rasasi-hawas-edp",
+      "nombre": "Hawas EDP",
+      "marca": "Rasasi",
+      "nombre_completo": "Rasasi Hawas EDP",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 750,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 750
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 750
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 710
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 685
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 670
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 655
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Bergamota, Manzana, Limón amarillo, Canela",
+      "notas_corazon": "Flor de azahar, Cardamomo, Ciruela",
+      "notas_fondo": "Pachuli, Ámbar gris, Madera flotante, Almizcle",
+      "familias": [
+        "Acuático",
+        "Frutal",
+        "Fresco"
+      ],
+      "ocasiones": [
+        "Día",
+        "Fiesta"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "lattafa-asad-edp",
+      "nombre": "Asad EDP",
+      "marca": "Lattafa",
+      "nombre_completo": "Lattafa Asad EDP",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 520,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 520
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 520
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 495
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 480
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 470
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 465
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Pimienta negra, Piña, Tabaco",
+      "notas_corazon": "Café, Iris, Pachuli",
+      "notas_fondo": "Ámbar, Vainilla, Maderas secas, Benjuí, Láudano",
+      "familias": [
+        "Especiado",
+        "Dulce",
+        "Ámbar"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Accesible",
+      "se_parece_a": "Sauvage Elixir (Dior)",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "lattafa-asad-elixir",
+      "nombre": "Asad Elixir",
+      "marca": "Lattafa",
+      "nombre_completo": "Lattafa Asad Elixir",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 795,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 795
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 795
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 750
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 725
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 705
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 690
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Pimienta rosa, Azafrán, Toronja",
+      "notas_corazon": "Tabaco, Cedro, Vainilla",
+      "notas_fondo": "Pachuli, Incienso, Cashmeran, Ámbar",
+      "familias": [
+        "Amaderado",
+        "Ámbar",
+        "Especiado"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "armaf-odyssey-homme-white-edition",
+      "nombre": "Odyssey Homme White Edition",
+      "marca": "Armaf",
+      "nombre_completo": "Armaf Odyssey Homme White Edition",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 530,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 530
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 530
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 510
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 495
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 485
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 475
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Yuzu, Toronja, Pimienta rosa",
+      "notas_corazon": "Notas marinas, Hoja de violeta",
+      "notas_fondo": "Ámbar gris, Madera ambarada, Madera de guayaco",
+      "familias": [
+        "Fresco",
+        "Cítrico",
+        "Acuático"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina",
+        "Cita"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Accesible",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "armaf-club-de-nuit-blue-iconic",
+      "nombre": "Club De Nuit Blue Iconic",
+      "marca": "Armaf",
+      "nombre_completo": "Armaf Club De Nuit Blue Iconic",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 875,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 875
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 875
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 835
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 805
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 785
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 765
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Toronja, Limón amarillo, Menta, Pimienta rosa, Cilantro",
+      "notas_corazon": "Jengibre, Melón, Nuez moscada, Jazmín",
+      "notas_fondo": "Notas amaderadas, Incienso, Sándalo, Ámbar, Cedro",
+      "familias": [
+        "Amaderado",
+        "Especiado",
+        "Ámbar"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "armaf-club-de-nuit-urban-man-elixir-edp",
+      "nombre": "Club De Nuit Urban Man Elixir EDP",
+      "marca": "Armaf",
+      "nombre_completo": "Armaf Club De Nuit Urban Man Elixir EDP",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "106 ml",
+      "precio": 725,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 725
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 725
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 685
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 660
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 645
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 630
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Bergamota, Pimienta rosa, Flor de azahar, Jazmín",
+      "notas_corazon": "Lavanda, Tagetes, Geranio, Vetiver, Elemí",
+      "notas_fondo": "Ambroxan, Ámbar, Pachuli, Cedro, Láudano",
+      "familias": [
+        "Floral",
+        "Amaderado",
+        "Aromático"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "armaf-odyssey-artisto-limited",
+      "nombre": "Odyssey Artisto Limited",
+      "marca": "Armaf",
+      "nombre_completo": "Armaf Odyssey Artisto Limited",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 810,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 810
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 810
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 765
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 735
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 720
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 700
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Bergamota",
+      "notas_corazon": "Coco",
+      "notas_fondo": "Ámbar",
+      "familias": [
+        "Gourmand",
+        "Ámbar",
+        "Frutal"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "armaf-odyssey-dubai-chocolat-gourmand",
+      "nombre": "Odyssey Dubai Chocolat Gourmand",
+      "marca": "Armaf",
+      "nombre_completo": "Armaf Odyssey Dubai Chocolat Gourmand",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 715,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 715
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 715
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 675
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 650
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 635
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 620
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Café, Pistache, Knafeh (postre árabe), Praliné, Avellana",
+      "notas_corazon": "Chocolate, Vainilla, Cardamomo",
+      "notas_fondo": "Caramelo, Madera ambarada, Haba tonka",
+      "familias": [
+        "Gourmand",
+        "Dulce",
+        "Especiado"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "bharara-rome-ivory-pour-homme",
+      "nombre": "Rome Ivory Pour Homme",
+      "marca": "Bharara",
+      "nombre_completo": "Bharara Rome Ivory Pour Homme",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 915,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 915
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 915
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 875
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 845
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 830
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 805
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Cítricos, Notas aromáticas",
+      "notas_corazon": "Especias suaves, Maderas suaves",
+      "notas_fondo": "Ámbar, Almizcle, Notas amaderadas",
+      "familias": [
+        "Amaderado",
+        "Especiado",
+        "Ámbar"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "rasasi-hawas-atlantis-edp",
+      "nombre": "Hawas Atlantis EDP",
+      "marca": "Rasasi",
+      "nombre_completo": "Rasasi Hawas Atlantis EDP",
+      "genero": "Hombre",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 1140,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1140
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1140
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1075
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1040
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1020
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1000
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Bergamota, Cardamomo, Notas marinas",
+      "notas_corazon": "Jazmín, Violeta, Notas acuáticas",
+      "notas_fondo": "Sándalo, Ámbar gris, Vetiver, Almizcle",
+      "familias": [
+        "Acuático",
+        "Fresco",
+        "Amaderado"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "jesus-del-pozo-halloween-man-rock-on-edt",
+      "nombre": "Halloween Man Rock On EDT",
+      "marca": "Jesus del Pozo",
+      "nombre_completo": "Jesus del Pozo Halloween Man Rock On EDT",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "125 ml",
+      "precio": 675,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 675
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 675
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 635
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 615
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 600
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 585
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Bergamota, Manzana verde",
+      "notas_corazon": "Lavanda, Pimienta negra",
+      "notas_fondo": "Sándalo, Pachuli, Almizcle",
+      "familias": [
+        "Amaderado",
+        "Aromático",
+        "Especiado"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Suave",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "hugo-boss-boss-the-scent-edt",
+      "nombre": "Boss The Scent EDT",
+      "marca": "Hugo Boss",
+      "nombre_completo": "Hugo Boss Boss The Scent EDT",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 1140,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1140
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1140
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1075
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1040
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1020
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1000
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Jengibre, Bergamota, Mandarina",
+      "notas_corazon": "Maninka (madera seca), Lavanda",
+      "notas_fondo": "Cuero, Notas amaderadas",
+      "familias": [
+        "Amaderado",
+        "Cítrico",
+        "Aromático"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "montblanc-explorer-platinum-edp",
+      "nombre": "Explorer Platinum EDP",
+      "marca": "Montblanc",
+      "nombre_completo": "Montblanc Explorer Platinum EDP",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 925,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 925
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 925
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 880
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 855
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 835
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 815
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Toronja, Hoja de violeta",
+      "notas_corazon": "Salvia esclarea",
+      "notas_fondo": "Cedro",
+      "familias": [
+        "Aromático",
+        "Acuático",
+        "Amaderado"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Suave",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "montblanc-legend-spirit-edt",
+      "nombre": "Legend Spirit EDT",
+      "marca": "Montblanc",
+      "nombre_completo": "Montblanc Legend Spirit EDT",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 1135,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1135
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1135
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1070
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1040
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1015
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 995
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Pimienta rosa, Toronja, Bergamota",
+      "notas_corazon": "Lavanda, Cardamomo, Notas acuáticas",
+      "notas_fondo": "Maderas blancas, Musgo de roble, Almizcle blanco",
+      "familias": [
+        "Amaderado",
+        "Especiado",
+        "Cítrico"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Suave",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "carolina-herrera-212-vip-black-edp",
+      "nombre": "212 VIP Black EDP",
+      "marca": "Carolina Herrera",
+      "nombre_completo": "Carolina Herrera 212 VIP Black EDP",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 1800,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1800
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1800
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1710
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1650
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1610
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1570
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Absenta",
+      "notas_corazon": "Lavanda, Cuero",
+      "notas_fondo": "Vainilla, Almizcle",
+      "familias": [
+        "Aromático",
+        "Dulce",
+        "Cuero y tabaco"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "carolina-herrera-bad-boy-le-parfum",
+      "nombre": "Bad Boy Le Parfum",
+      "marca": "Carolina Herrera",
+      "nombre_completo": "Carolina Herrera Bad Boy Le Parfum",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "150 ml",
+      "precio": 1955,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1955
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1955
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1860
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1805
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1765
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1725
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Toronja, Cannabis",
+      "notas_corazon": "Pimienta negra, Geranio",
+      "notas_fondo": "Cuero, Vetiver",
+      "familias": [
+        "Cuero y tabaco",
+        "Aromático",
+        "Especiado"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "jean-paul-gaultier-ultra-male-edt",
+      "nombre": "Ultra Male EDT",
+      "marca": "Jean Paul Gaultier",
+      "nombre_completo": "Jean Paul Gaultier Ultra Male EDT",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "125 ml",
+      "precio": 2000,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 2000
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 2000
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1900
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1840
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1800
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1760
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Pera, Lavanda, Menta, Bergamota, Limón amarillo",
+      "notas_corazon": "Canela, Alcaravea, Salvia esclarea",
+      "notas_fondo": "Vainilla negra, Ámbar, Pachuli, Cedro",
+      "familias": [
+        "Dulce",
+        "Frutal",
+        "Aromático"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "jean-paul-gaultier-le-male-le-parfum",
+      "nombre": "Le Male Le Parfum",
+      "marca": "Jean Paul Gaultier",
+      "nombre_completo": "Jean Paul Gaultier Le Male Le Parfum",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "125 ml",
+      "precio": 2195,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 2195
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 2195
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 2085
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 2020
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1975
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1930
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Cardamomo",
+      "notas_corazon": "Lavanda, Iris",
+      "notas_fondo": "Vainilla, Notas orientales, Notas amaderadas",
+      "familias": [
+        "Dulce",
+        "Aromático",
+        "Amaderado"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "yves-saint-laurent-y-edp",
+      "nombre": "Y EDP",
+      "marca": "Yves Saint Laurent",
+      "nombre_completo": "Yves Saint Laurent Y EDP",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 2485,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 2485
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 2485
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 2360
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 2280
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 2230
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 2180
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Manzana, Jengibre, Bergamota",
+      "notas_corazon": "Salvia, Enebro, Geranio",
+      "notas_fondo": "Haba tonka, Cedro, Ámbar gris",
+      "familias": [
+        "Aromático",
+        "Fresco",
+        "Amaderado"
+      ],
+      "ocasiones": [
+        "Día",
+        "Noche",
+        "Cita"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "valentino-born-in-roma-intense-edp",
+      "nombre": "Born In Roma Intense EDP",
+      "marca": "Valentino",
+      "nombre_completo": "Valentino Born In Roma Intense EDP",
+      "genero": "Hombre",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 2775,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 2775
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 2775
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 2620
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 2530
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 2470
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 2415
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Mandarina, Jengibre, Bergamota, Vainilla",
+      "notas_corazon": "Nuez moscada, Lavandín",
+      "notas_fondo": "Vetiver, Ámbar",
+      "familias": [
+        "Especiado",
+        "Cítrico",
+        "Amaderado"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "lattafa-yara-moi-edp",
+      "nombre": "Yara Moi EDP",
+      "marca": "Lattafa",
+      "nombre_completo": "Lattafa Yara Moi EDP",
+      "genero": "Mujer",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 585,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 585
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 585
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 555
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 540
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 530
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 520
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Pera, Pimienta rosa, Grosella negra",
+      "notas_corazon": "Nardo, Jazmín, Almendra",
+      "notas_fondo": "Vainilla, Cashmeran, Pachuli",
+      "familias": [
+        "Dulce",
+        "Frutal",
+        "Cremoso"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Accesible",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "lattafa-yara-tous-edp",
+      "nombre": "Yara Tous EDP",
+      "marca": "Lattafa",
+      "nombre_completo": "Lattafa Yara Tous EDP",
+      "genero": "Mujer",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 530,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 530
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 530
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 505
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 495
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 485
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 475
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Coco, Mango, Maracuyá",
+      "notas_corazon": "Jazmín, Heliotropo, Flor de azahar",
+      "notas_fondo": "Vainilla, Cashmeran, Almizcle",
+      "familias": [
+        "Frutal",
+        "Dulce",
+        "Cremoso"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Accesible",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "lattafa-eclaire",
+      "nombre": "Eclaire",
+      "marca": "Lattafa",
+      "nombre_completo": "Lattafa Eclaire",
+      "genero": "Mujer",
+      "tipo": "Árabe",
+      "tamano": "100 ml",
+      "precio": 680,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 680
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 680
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 640
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 620
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 600
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 590
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Caramelo, Azúcar, Leche",
+      "notas_corazon": "Miel, Flores blancas",
+      "notas_fondo": "Vainilla, Almizcle, Praliné",
+      "familias": [
+        "Gourmand",
+        "Dulce"
+      ],
+      "ocasiones": [
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "armaf-club-de-nuit-intense-women",
+      "nombre": "Club De Nuit Intense Women",
+      "marca": "Armaf",
+      "nombre_completo": "Armaf Club De Nuit Intense Women",
+      "genero": "Mujer",
+      "tipo": "Árabe",
+      "tamano": "105 ml",
+      "precio": 535,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 535
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 535
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 510
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 495
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 485
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 480
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Rosa, Azafrán, Geranio",
+      "notas_corazon": "Nuez moscada, Pimienta, Violeta, Comino",
+      "notas_fondo": "Pachuli, Vainilla, Madera de agar (oud), Ámbar",
+      "familias": [
+        "Especiado",
+        "Amaderado",
+        "Floral"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Accesible",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "ariana-grande-cloud-intense-edp",
+      "nombre": "Cloud Intense EDP",
+      "marca": "Ariana Grande",
+      "nombre_completo": "Ariana Grande Cloud Intense EDP",
+      "genero": "Mujer",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 1170,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1170
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1170
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1105
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1065
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1045
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1020
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Pera, Lavanda, Bergamota",
+      "notas_corazon": "Praliné, Crema de coco, Orquídea de vainilla",
+      "notas_fondo": "Maderas rubias, Ambroxan, Cashmeran, Almizcle",
+      "familias": [
+        "Dulce",
+        "Cremoso",
+        "Aromático"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "carolina-herrera-212-vip-edp-mujer",
+      "nombre": "212 Vip EDP (Mujer)",
+      "marca": "Carolina Herrera",
+      "nombre_completo": "Carolina Herrera 212 Vip EDP (Mujer)",
+      "genero": "Mujer",
+      "tipo": "Diseñador",
+      "tamano": "80 ml",
+      "precio": 1530,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1530
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1530
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 1445
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1395
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 1360
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 1325
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Maracuyá, Naranja amarga",
+      "notas_corazon": "Gardenia, Ron",
+      "notas_fondo": "Vainilla, Benjuí, Almizcle",
+      "familias": [
+        "Dulce",
+        "Floral",
+        "Cítrico"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "donna-karan-be-delicious-edp",
+      "nombre": "Be Delicious EDP",
+      "marca": "DKNY",
+      "nombre_completo": "DKNY Be Delicious EDP",
+      "genero": "Mujer",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 1020,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 1020
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 1020
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 970
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 945
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 925
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 905
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Manzana verde, Pepino, Toronja",
+      "notas_corazon": "Nardo, Violeta, Rosa",
+      "notas_fondo": "Sándalo, Ámbar",
+      "familias": [
+        "Frutal",
+        "Floral",
+        "Fresco"
+      ],
+      "ocasiones": [
+        "Día",
+        "Oficina"
+      ],
+      "intensidad": "Suave",
+      "rango_precio": "Premium",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "britney-spears-fantasy-edp",
+      "nombre": "Fantasy EDP",
+      "marca": "Britney Spears",
+      "nombre_completo": "Britney Spears Fantasy EDP",
+      "genero": "Mujer",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 455,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 455
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 455
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 435
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 425
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 415
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 405
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Kiwi, Lichi, Membrillo",
+      "notas_corazon": "Chocolate blanco, Jazmín, Cupcake, Orquídea",
+      "notas_fondo": "Raíz de iris, Notas amaderadas, Almizcle",
+      "familias": [
+        "Floral",
+        "Frutal",
+        "Gourmand"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Accesible",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "paris-hilton-heiress-edp",
+      "nombre": "Heiress EDP",
+      "marca": "Paris Hilton",
+      "nombre_completo": "Paris Hilton Heiress EDP",
+      "genero": "Mujer",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 780,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 780
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 780
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 735
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 710
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 690
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 675
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Durazno, Mimosa, Maracuyá, Naranja",
+      "notas_corazon": "Jazmín, Ylang-ylang, Madreselva",
+      "notas_fondo": "Maderas, Violeta, Haba tonka",
+      "familias": [
+        "Floral",
+        "Frutal",
+        "Dulce"
+      ],
+      "ocasiones": [
+        "Día",
+        "Cita",
+        "Noche"
+      ],
+      "intensidad": "Media",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
+    },
+    {
+      "id": "jesus-del-pozo-halloween-edt-women",
+      "nombre": "Halloween EDT Women",
+      "marca": "Jesus del Pozo",
+      "nombre_completo": "Jesus del Pozo Halloween EDT Women",
+      "genero": "Mujer",
+      "tipo": "Diseñador",
+      "tamano": "100 ml",
+      "precio": 815,
+      "precios_mayoreo": [
+        {
+          "piezas": "1-4",
+          "precio_por_pieza": 815
+        },
+        {
+          "piezas": "5-14",
+          "precio_por_pieza": 815
+        },
+        {
+          "piezas": "15-24",
+          "precio_por_pieza": 770
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 740
+        },
+        {
+          "piezas": "50-99",
+          "precio_por_pieza": 720
+        },
+        {
+          "piezas": "100+",
+          "precio_por_pieza": 705
+        }
+      ],
+      "estado": "disponible",
+      "en_preventa": false,
+      "notas_salida": "Violeta, Limón, Plátano verde",
+      "notas_corazon": "Magnolia, Violeta, Nardo, Pimienta",
+      "notas_fondo": "Incienso, Mirra, Vainilla",
+      "familias": [
+        "Floral",
+        "Ámbar",
+        "Especiado"
+      ],
+      "ocasiones": [
+        "Noche",
+        "Cita",
+        "Fiesta"
+      ],
+      "intensidad": "Intensa",
+      "rango_precio": "Medio",
+      "se_parece_a": "",
+      "nuevo": false,
+      "imagen": null,
+      "imagen_url_respaldo": null,
+      "entrega": "sobre_pedido"
     }
   ]
 }

@@ -29,12 +29,17 @@
     STOCK = {};
     filas.forEach(function (f) { if (f && f.id) STOCK[f.id] = f; });
   }
-  function inmediata(p) { return !!(STOCK && STOCK[p.id] && STOCK[p.id].frascos > 0); }
-  function agotado(p) { return !STOCK && p.estado === "agotado"; }
-  function preventa(p) { return !STOCK && p.estado === "preventa"; }
+  // Perfumes que no tenemos en stock y se piden al proveedor (catalogo/sobre-pedido.json)
+  function sobrePedido(p) { return p.entrega === "sobre_pedido"; }
+  function inmediata(p) { return !sobrePedido(p) && !!(STOCK && STOCK[p.id] && STOCK[p.id].frascos > 0); }
+  function agotado(p) { return !STOCK && !sobrePedido(p) && p.estado === "agotado"; }
+  function preventa(p) { return !STOCK && !sobrePedido(p) && p.estado === "preventa"; }
+  // Orden por entrega: 0 entrega inmediata, 1 resto del stock, 2 sobre pedido
+  function grupoEntrega(p) { return inmediata(p) ? 0 : sobrePedido(p) ? 2 : 1; }
   if (window.EssenceStock) ponerStock(window.EssenceStock.guardado());
 
   function mensaje(p) {
+    if (sobrePedido(p)) return "Hola Essence & Co, quiero el " + p.nombre_completo + " (sobre pedido). ¿Me confirmas disponibilidad y tiempo de entrega?";
     var base = "Hola Essence & Co, quiero pedir " + p.nombre_completo + " (" + p.tamano + ") de " + precio(p.precio);
     if (STOCK) return inmediata(p) ? base + " (entrega inmediata)" : base + ". ¿Me confirman el tiempo de entrega?";
     return preventa(p) ? base + ". Lo vi en preventa, ¿cuándo llega?" : base + ". ¿Está disponible?";
@@ -46,14 +51,15 @@
   }
   function etiquetas(p) {
     var h = "";
-    if (STOCK) h += inmediata(p) ? '<span class="cc-etq cc-etq--inmediata">Entrega inmediata</span>' : '<span class="cc-etq cc-etq--pedido">Sobre pedido</span>';
+    if (sobrePedido(p)) h += '<span class="cc-etq cc-etq--pedido">Sobre pedido · 3 a 7 días</span>';
+    else if (STOCK) h += inmediata(p) ? '<span class="cc-etq cc-etq--inmediata">Entrega inmediata</span>' : '<span class="cc-etq cc-etq--pedido">Sobre pedido</span>';
     else if (p.estado === "agotado") h += '<span class="cc-etq cc-etq--agotado">Agotado</span>';
     else if (p.estado === "preventa") h += '<span class="cc-etq cc-etq--preventa">Preventa</span>';
     if (p.nuevo) h += '<span class="cc-etq cc-etq--nuevo">Nuevo</span>';
     return h ? '<span class="cc-etqs">' + h + "</span>" : "";
   }
   function avisoPedido(p) {
-    return STOCK && !inmediata(p) ? '<p class="cc-similar cc-entrega">Sobre pedido: te confirmamos el tiempo de entrega por WhatsApp.</p>' : "";
+    return STOCK && !inmediata(p) && !sobrePedido(p) ? '<p class="cc-similar cc-entrega">Sobre pedido: te confirmamos el tiempo de entrega por WhatsApp.</p>' : "";
   }
 
   var familias = [];
@@ -103,7 +109,7 @@
       var n = piezas(), lineas = ["Hola Essence & Co, quiero hacer este pedido:", ""];
       ids().forEach(function (id) {
         var p = porId(id);
-        lineas.push("• " + items[id] + " × " + p.nombre_completo + " (" + p.tamano + ") · " + precio(unitario(p, n)) + " c/u" + (inmediata(p) ? " (entrega inmediata)" : preventa(p) ? " [preventa]" : ""));
+        lineas.push("• " + items[id] + " × " + p.nombre_completo + " (" + p.tamano + ") · " + precio(unitario(p, n)) + " c/u" + (inmediata(p) ? " (entrega inmediata)" : sobrePedido(p) ? " (sobre pedido)" : preventa(p) ? " [preventa]" : ""));
       });
       var fila = escala().filter(function (m) { return n >= minimo(m); }).pop();
       lineas.push("", "Piezas: " + n, "Total estimado: " + precio(total()) + (fila && minimo(fila) > 1 ? " (precio de mayoreo, " + rangoTexto(fila) + ")" : ""), "", "¿Me confirman existencias y la entrega?");
@@ -155,7 +161,7 @@
                   '<div class="cc-c-info">' +
                     '<p class="cc-marca">' + esc(p.marca) + "</p>" +
                     '<p class="cc-c-nombre">' + esc(p.nombre) + "</p>" +
-                    '<p class="cc-meta">' + esc(p.tamano) + " · " + precio(u) + " c/u" + (STOCK ? (inmediata(p) ? " · Entrega inmediata" : " · Sobre pedido") : preventa(p) ? " · Preventa" : "") + "</p>" +
+                    '<p class="cc-meta">' + esc(p.tamano) + " · " + precio(u) + " c/u" + (sobrePedido(p) ? " · Sobre pedido · 3 a 7 días" : STOCK ? (inmediata(p) ? " · Entrega inmediata" : " · Sobre pedido") : preventa(p) ? " · Preventa" : "") + "</p>" +
                     '<div class="cc-c-cant">' +
                       '<button type="button" data-menos="' + id + '" aria-label="Quitar una pieza de ' + esc(p.nombre) + '">−</button>' +
                       '<span>' + items[id] + "</span>" +
@@ -291,7 +297,8 @@
         return true;
       });
       lista.sort(function (a, b) {
-        if (STOCK && inmediata(a) !== inmediata(b)) return inmediata(a) ? -1 : 1;
+        var g = grupoEntrega(a) - grupoEntrega(b);
+        if (g) return g;
         if (estado.orden === "menor") return a.precio - b.precio;
         if (estado.orden === "mayor") return b.precio - a.precio;
         var e = ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado];
