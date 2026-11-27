@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="catalogo/catalogo.css?v=stock-2026-11-27">
+<link rel="stylesheet" href="catalogo/catalogo.css?v=vivo-1">
 <style>
   :root {
     --fondo: #0C0C0C;
@@ -588,7 +588,8 @@
   </footer>
 
 <script src="catalogo/productos.js?v=stock-2026-11-27"></script>
-<script src="catalogo/catalogo.js?v=stock-2026-11-27"></script>
+<script src="catalogo/stock.js?v=vivo-1"></script>
+<script src="catalogo/catalogo.js?v=vivo-1"></script>
 <script>
   /* ====== EDITA AQUÍ ====== */
   const WHATSAPP = "524761102899";
@@ -621,6 +622,10 @@
         <a class="boton boton--ciruela" href="${wa(C.mensaje(p))}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nombre)} por WhatsApp">Pedir por WhatsApp ${flecha}</a>
       </div>
     </li>`).join("");
+  // Cuando llega el stock en vivo, el mensaje de WhatsApp dice si es de entrega inmediata
+  document.addEventListener("essence:stock", () => {
+    document.querySelectorAll("#lista .boton").forEach((a, i) => { if (PERFUMES[i]) a.href = wa(C.mensaje(PERFUMES[i])); });
+  });
   document.querySelectorAll("a[data-wa]").forEach(a => { a.href = wa(MENSAJES[a.dataset.wa]); a.target = "_blank"; a.rel = "noopener"; });
 
   // Menú en panel (celular y tableta)

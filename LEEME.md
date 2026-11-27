@@ -95,6 +95,7 @@ Todo vive en la carpeta `catalogo/`:
 | `img/` | Una foto por perfume en WebP, nombrada con su `id`. |
 | `catalogo.js` | El buscador, filtros, fichas, el carrito y los botones de WhatsApp. |
 | `catalogo.css` | La estructura del catálogo. Cada página le pone sus propios colores. |
+| `stock.js` | Lee el stock en vivo de **Mi stock** (tabla `stock_publico`). Con eso el catálogo marca "Entrega inmediata" o "Sobre pedido" y la página de decants muestra los frascos abiertos con sus precios. Si no hay conexión usa la última copia; si nunca cargó, todo se ve como antes. |
 
 Cómo se comporta:
 

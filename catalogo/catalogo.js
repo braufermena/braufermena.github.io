@@ -21,9 +21,23 @@
   function sinAcentos(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function waLink(num, texto) { return "https://wa.me/" + num + "?text=" + encodeURIComponent(texto); }
+
+  /* ---------- stock en vivo (catalogo/stock.js). Sin datos, todo funciona como antes ---------- */
+  var STOCK = null; // { id: fila } cuando hay datos de Mi stock
+  function ponerStock(filas) {
+    if (!filas || !filas.length) return;
+    STOCK = {};
+    filas.forEach(function (f) { if (f && f.id) STOCK[f.id] = f; });
+  }
+  function inmediata(p) { return !!(STOCK && STOCK[p.id] && STOCK[p.id].frascos > 0); }
+  function agotado(p) { return !STOCK && p.estado === "agotado"; }
+  function preventa(p) { return !STOCK && p.estado === "preventa"; }
+  if (window.EssenceStock) ponerStock(window.EssenceStock.guardado());
+
   function mensaje(p) {
-    var base = "Hola Essence & Co, quiero pedir " + p.nombre_completo + " (" + p.tamano + ") de " + precio(p.precio) + ".";
-    return p.estado === "preventa" ? base + " Lo vi en preventa, ¿cuándo llega?" : base + " ¿Está disponible?";
+    var base = "Hola Essence & Co, quiero pedir " + p.nombre_completo + " (" + p.tamano + ") de " + precio(p.precio);
+    if (STOCK) return inmediata(p) ? base + " (entrega inmediata)" : base + ". ¿Me confirman el tiempo de entrega?";
+    return preventa(p) ? base + ". Lo vi en preventa, ¿cuándo llega?" : base + ". ¿Está disponible?";
   }
   function foto(p, ruta, clase) {
     return p.img
@@ -32,10 +46,14 @@
   }
   function etiquetas(p) {
     var h = "";
-    if (p.estado === "agotado") h += '<span class="cc-etq cc-etq--agotado">Agotado</span>';
+    if (STOCK) h += inmediata(p) ? '<span class="cc-etq cc-etq--inmediata">Entrega inmediata</span>' : '<span class="cc-etq cc-etq--pedido">Sobre pedido</span>';
+    else if (p.estado === "agotado") h += '<span class="cc-etq cc-etq--agotado">Agotado</span>';
     else if (p.estado === "preventa") h += '<span class="cc-etq cc-etq--preventa">Preventa</span>';
     if (p.nuevo) h += '<span class="cc-etq cc-etq--nuevo">Nuevo</span>';
     return h ? '<span class="cc-etqs">' + h + "</span>" : "";
+  }
+  function avisoPedido(p) {
+    return STOCK && !inmediata(p) ? '<p class="cc-similar cc-entrega">Sobre pedido: te confirmamos el tiempo de entrega por WhatsApp.</p>' : "";
   }
 
   var familias = [];
@@ -69,7 +87,7 @@
         var o = JSON.parse(localStorage.getItem(CLAVE) || "{}"), r = {};
         Object.keys(o).forEach(function (id) {
           var p = porId(id), n = parseInt(o[id], 10);
-          if (p && p.estado !== "agotado" && n > 0) r[id] = Math.min(n, 999);
+          if (p && !agotado(p) && n > 0) r[id] = Math.min(n, 999);
         });
         return r;
       } catch (e) { return {}; }
@@ -85,7 +103,7 @@
       var n = piezas(), lineas = ["Hola Essence & Co, quiero hacer este pedido:", ""];
       ids().forEach(function (id) {
         var p = porId(id);
-        lineas.push("• " + items[id] + " × " + p.nombre_completo + " (" + p.tamano + ") · " + precio(unitario(p, n)) + " c/u" + (p.estado === "preventa" ? " [preventa]" : ""));
+        lineas.push("• " + items[id] + " × " + p.nombre_completo + " (" + p.tamano + ") · " + precio(unitario(p, n)) + " c/u" + (inmediata(p) ? " (entrega inmediata)" : preventa(p) ? " [preventa]" : ""));
       });
       var fila = escala().filter(function (m) { return n >= minimo(m); }).pop();
       lineas.push("", "Piezas: " + n, "Total estimado: " + precio(total()) + (fila && minimo(fila) > 1 ? " (precio de mayoreo, " + rangoTexto(fila) + ")" : ""), "", "¿Me confirman existencias y la entrega?");
@@ -137,7 +155,7 @@
                   '<div class="cc-c-info">' +
                     '<p class="cc-marca">' + esc(p.marca) + "</p>" +
                     '<p class="cc-c-nombre">' + esc(p.nombre) + "</p>" +
-                    '<p class="cc-meta">' + esc(p.tamano) + " · " + precio(u) + " c/u" + (p.estado === "preventa" ? " · Preventa" : "") + "</p>" +
+                    '<p class="cc-meta">' + esc(p.tamano) + " · " + precio(u) + " c/u" + (STOCK ? (inmediata(p) ? " · Entrega inmediata" : " · Sobre pedido") : preventa(p) ? " · Preventa" : "") + "</p>" +
                     '<div class="cc-c-cant">' +
                       '<button type="button" data-menos="' + id + '" aria-label="Quitar una pieza de ' + esc(p.nombre) + '">−</button>' +
                       '<span>' + items[id] + "</span>" +
@@ -171,7 +189,7 @@
 
     function agregar(id) {
       var p = porId(id);
-      if (!p || p.estado === "agotado") return;
+      if (!p || agotado(p)) return;
       items[id] = (items[id] || 0) + 1;
       cambio();
       aviso.textContent = p.nombre + " agregado al carrito. Llevas " + piezas() + (piezas() === 1 ? " pieza." : " piezas.");
@@ -201,7 +219,7 @@
     addEventListener("storage", function (e) { if (e.key === CLAVE) { items = leer(); pintarBoton(); if (panel.open) pintarPanel(); } });
 
     pintarBoton();
-    return { agregar: agregar, abrir: abrirPanel, piezas: piezas, cantidad: function (id) { return items[id] || 0; } };
+    return { refrescar: function () { items = leer(); pintarBoton(); if (panel.open) pintarPanel(); }, agregar: agregar, abrir: abrirPanel, piezas: piezas, cantidad: function (id) { return items[id] || 0; } };
   }
 
   // Botón "Agregar" -> confirma un momento con "Agregado"
@@ -217,7 +235,7 @@
   function iniciar(raiz) {
     var ruta = raiz.getAttribute("data-ruta") || "catalogo/";
     var num = raiz.getAttribute("data-wa") || "524761102899";
-    var estado = { q: "", tipo: "", genero: "", familia: "", orden: "recomendados", agotados: false, mostrar: POR_PAGINA };
+    var estado = { q: "", tipo: "", genero: "", familia: "", orden: "recomendados", agotados: false, inmediata: false, mostrar: POR_PAGINA };
     var carrito = null;
 
     raiz.classList.add("cc");
@@ -229,12 +247,13 @@
         '<div class="cc-chips" role="group" aria-label="Tipo de perfume">' +
           '<button type="button" class="cc-chip" data-tipo="" aria-pressed="true">Todos</button>' +
           TIPOS.filter(function (t) { return P.some(function (x) { return x.tipo === t; }); }).map(function (t) { return '<button type="button" class="cc-chip" data-tipo="' + t + '" aria-pressed="false">' + (t === "Árabe" ? "Árabes" : t) + "</button>"; }).join("") +
+          '<button type="button" class="cc-chip cc-chip--inmediata" data-inmediata aria-pressed="false" hidden>Entrega inmediata</button>' +
         "</div>" +
         '<div class="cc-selects">' +
           '<label><span>Para</span><select data-f="genero"><option value="">Todos</option><option>Hombre</option><option>Mujer</option><option>Unisex</option></select></label>' +
           '<label><span>Familia</span><select data-f="familia"><option value="">Todas</option>' + familias.map(function (f) { return "<option>" + esc(f) + "</option>"; }).join("") + "</select></label>" +
           '<label><span>Ordenar</span><select data-f="orden"><option value="recomendados">Recomendados</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option><option value="nuevos">Nuevos primero</option></select></label>' +
-          '<label class="cc-check"><input type="checkbox" data-f="agotados"> <span>Mostrar agotados</span></label>' +
+          '<label class="cc-check cc-check-agotados"><input type="checkbox" data-f="agotados"> <span>Mostrar agotados</span></label>' +
         "</div>" +
       "</div>" +
       '<p class="cc-cuenta" aria-live="polite"></p>' +
@@ -260,7 +279,8 @@
     function filtrar() {
       var q = sinAcentos(estado.q).trim();
       var lista = P.filter(function (p) {
-        if (!estado.agotados && p.estado === "agotado") return false;
+        if (!estado.agotados && agotado(p)) return false;
+        if (STOCK && estado.inmediata && !inmediata(p)) return false;
         if (estado.tipo && p.tipo !== estado.tipo) return false;
         if (estado.genero && p.genero !== estado.genero) return false;
         if (estado.familia && p.familias.indexOf(estado.familia) < 0) return false;
@@ -271,6 +291,7 @@
         return true;
       });
       lista.sort(function (a, b) {
+        if (STOCK && inmediata(a) !== inmediata(b)) return inmediata(a) ? -1 : 1;
         if (estado.orden === "menor") return a.precio - b.precio;
         if (estado.orden === "mayor") return b.precio - a.precio;
         var e = ORDEN_ESTADO[a.estado] - ORDEN_ESTADO[b.estado];
@@ -285,19 +306,20 @@
     }
 
     function tarjeta(p) {
-      var agotado = p.estado === "agotado";
-      return '<li class="cc-card' + (agotado ? " cc-card--agotado" : "") + '">' +
+      var sinStock = agotado(p);
+      return '<li class="cc-card' + (sinStock ? " cc-card--agotado" : "") + '">' +
         '<button type="button" class="cc-foto" data-id="' + p.id + '" aria-label="Ver detalles de ' + esc(p.nombre_completo) + '">' + foto(p, ruta) + etiquetas(p) + "</button>" +
         '<div class="cc-info">' +
           '<p class="cc-marca">' + esc(p.marca) + "</p>" +
           '<h3 class="cc-nombre">' + esc(p.nombre) + "</h3>" +
           '<p class="cc-meta">' + esc(p.tamano) + " · " + esc(p.genero) + " · " + esc(p.tipo) + "</p>" +
           (p.similar ? '<p class="cc-similar">Similar a ' + esc(p.similar) + "</p>" : "") +
+          avisoPedido(p) +
           '<div class="cc-pie">' +
             '<p class="cc-precio">' + precio(p.precio) + "</p>" +
             '<div class="cc-acciones">' +
               '<button type="button" class="cc-detalles" data-id="' + p.id + '">Detalles</button>' +
-              (agotado ? "" : botonPedir(p)) +
+              (sinStock ? "" : botonPedir(p)) +
             "</div>" +
           "</div>" +
         "</div>" +
@@ -316,7 +338,8 @@
     function abrir(id) {
       var p = P.filter(function (x) { return x.id === id; })[0];
       if (!p) return;
-      var agotado = p.estado === "agotado";
+      var sinStock = agotado(p);
+      dialogo.setAttribute("data-abierto", id);
       var notas = [["Salida", p.salida], ["Corazón", p.corazon], ["Fondo", p.fondo]].filter(function (n) { return n[1]; });
       dialogo.innerHTML =
         '<div class="cc-d">' +
@@ -329,14 +352,15 @@
             '<p class="cc-meta">' + esc(p.tamano) + " · " + esc(p.genero) + " · " + esc(p.tipo) + (p.intensidad ? " · Intensidad " + esc(p.intensidad.toLowerCase()) : "") + "</p>" +
             (p.similar ? '<p class="cc-similar">Similar a ' + esc(p.similar) + "</p>" : "") +
             '<p class="cc-d-precio">' + precio(p.precio) + " <span>precio al público (1 a 4 piezas)</span></p>" +
+            avisoPedido(p) +
             (notas.length ? '<dl class="cc-notas">' + notas.map(function (n) { return "<div><dt>" + n[0] + "</dt><dd>" + esc(n[1]) + "</dd></div>"; }).join("") + "</dl>" : "") +
             (p.familias.length ? '<p class="cc-grupo"><span>Familias</span>' + p.familias.map(function (f) { return '<em class="cc-tag">' + esc(f) + "</em>"; }).join("") + "</p>" : "") +
             (p.ocasiones.length ? '<p class="cc-grupo"><span>Ocasiones</span>' + p.ocasiones.map(function (f) { return '<em class="cc-tag">' + esc(f) + "</em>"; }).join("") + "</p>" : "") +
-            '<details class="cc-mayoreo"' + (agotado ? "" : " open") + "><summary>Precios de mayoreo</summary>" +
+            '<details class="cc-mayoreo"' + (sinStock ? "" : " open") + "><summary>Precios de mayoreo</summary>" +
               '<table><thead><tr><th scope="col">Piezas en tu pedido</th><th scope="col">Precio por pieza</th></tr></thead><tbody>' +
               p.mayoreo.map(function (m) { return "<tr><td>" + esc(m[0]) + "</td><td>" + precio(m[1]) + "</td></tr>"; }).join("") +
               "</tbody></table><p>Se toma el total de piezas de tu pedido.</p></details>" +
-            (agotado
+            (sinStock
               ? '<p class="cc-d-agotado">Agotado por ahora. <a target="_blank" rel="noopener" href="' + waLink(num, "Hola Essence & Co, ¿me avisan cuando vuelva " + p.nombre_completo + "?") + '">Avísame cuando vuelva</a></p>'
               : carrito
                 ? '<button type="button" class="cc-pedir cc-pedir--grande cc-agregar" data-agregar="' + p.id + '">Agregar al carrito</button>' +
@@ -345,6 +369,7 @@
           "</div>" +
         "</div>";
       dialogo.querySelector(".cc-cerrar").addEventListener("click", function () { dialogo.close(); });
+      if (dialogo.open) return;
       if (dialogo.showModal) dialogo.showModal(); else dialogo.setAttribute("open", "");
     }
 
@@ -361,8 +386,14 @@
     });
     raiz.querySelector(".cc-chips").addEventListener("click", function (e) {
       var b = e.target.closest(".cc-chip"); if (!b) return;
-      estado.tipo = b.getAttribute("data-tipo"); estado.mostrar = POR_PAGINA;
-      raiz.querySelectorAll(".cc-chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      estado.mostrar = POR_PAGINA;
+      if (b.hasAttribute("data-inmediata")) {
+        estado.inmediata = !estado.inmediata;
+        b.setAttribute("aria-pressed", String(estado.inmediata));
+      } else {
+        estado.tipo = b.getAttribute("data-tipo");
+        raiz.querySelectorAll(".cc-chip[data-tipo]").forEach(function (c) { c.setAttribute("aria-pressed", String(c === b)); });
+      }
       pintar();
     });
     var temporizador;
@@ -386,6 +417,19 @@
     raiz.abrir = abrir;
     raiz.carrito = carrito;
     if (carrito) window.EssenceCatalogo.carrito = carrito;
+
+    // Con stock en vivo: aparece el chip "Entrega inmediata" y sobra "Mostrar agotados"
+    function ajustarControles() {
+      raiz.querySelector(".cc-chip--inmediata").hidden = !STOCK;
+      raiz.querySelector(".cc-check-agotados").hidden = !!STOCK;
+    }
+    raiz.refrescarStock = function () {
+      ajustarControles();
+      if (carrito) carrito.refrescar();
+      pintar();
+      if (dialogo.open) { var id = dialogo.getAttribute("data-abierto"); if (id) abrir(id); }
+    };
+    ajustarControles();
     pintar();
   }
 
@@ -394,12 +438,21 @@
     porId: porId,
     precio: precio,
     mensaje: mensaje,
+    inmediata: inmediata,
+    hayStock: function () { return !!STOCK; },
     waLink: waLink,
     foto: foto
   };
 
   function arrancar() {
     document.querySelectorAll("[data-catalogo]").forEach(iniciar);
+    // Pide el stock actual a Mi stock; cuando llega, repinta sin recargar
+    if (window.EssenceStock) window.EssenceStock.leer().then(function (filas) {
+      if (!filas || !filas.length) return;
+      ponerStock(filas);
+      document.querySelectorAll("[data-catalogo]").forEach(function (r) { if (r.refrescarStock) r.refrescarStock(); });
+      document.dispatchEvent(new CustomEvent("essence:stock"));
+    });
     document.querySelectorAll("[data-catalogo-tipo]").forEach(function (b) {
       b.addEventListener("click", function (e) {
         var raiz = document.querySelector("[data-catalogo]");

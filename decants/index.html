@@ -242,6 +242,7 @@ p{margin:0}
   position:relative;background:#FFFFFF;border-radius:16px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;
 }
 .perfume .foto img{width:auto;height:78%;max-width:78%;object-fit:contain}
+.perfume .foto .sin-foto{font-size:.8rem;color:#777}
 .perfume .etiqueta{
   position:absolute;top:10px;left:10px;padding:5px 12px;border-radius:999px;background:var(--tinta);color:var(--blanco);
   font:600 .7rem/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;
@@ -554,6 +555,8 @@ p{margin:0}
 
 <a class="wa-flotante" href="https://wa.me/524761102899?text=Hola%20Essence%20%26%20Co%2C%20quiero%20pedir%20un%20decant." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="icono-marca"><use href="#i-whatsapp"/></svg></a>
 
+<script src="../catalogo/productos.js?v=vivo-1"></script>
+<script src="../catalogo/stock.js?v=vivo-1"></script>
 <script>
 /* ================= AJUSTES (puedes cambiarlos) ================= */
 const AJUSTES = {
@@ -619,7 +622,10 @@ const AJUSTES = {
     art.className = "perfume sube" + (p.disponible ? "" : " agotado");
     art.style.setProperty("--i", i % 3);
     const notas = (p.notas || []).slice(0, 3).map(esc).join(" · ");
-    const foto = '<div class="foto"><img src="' + esc(p.foto) + '" alt="Frasco de ' + esc(p.nombre) + " de " + esc(p.marca) + '" loading="lazy" decoding="async" width="400" height="400"><span class="etiqueta">' + (p.disponible ? esc(p.genero) : "Agotado") + "</span></div>";
+    const imagen = p.foto
+      ? '<img src="' + esc(p.foto) + '" alt="Frasco de ' + esc(p.nombre) + " de " + esc(p.marca) + '" loading="lazy" decoding="async" width="400" height="400">'
+      : '<span class="sin-foto">Foto próximamente</span>';
+    const foto = '<div class="foto">' + imagen + '<span class="etiqueta">' + (p.disponible ? esc(p.genero) : "Agotado") + "</span></div>";
     let pie;
     if (p.disponible) {
       const g = "m-" + esc(p.id);
@@ -670,17 +676,54 @@ const AJUSTES = {
     conteo.textContent = "";
   }
 
-  fetch(AJUSTES.archivoPerfumes, { cache: "no-cache" })
+  /* Aromas: si hay stock en vivo (Mi stock), salen los frascos abiertos con sus precios;
+     si no, perfumes.json tal como está. Los datos de cada aroma vienen de perfumes.json
+     o, si no está ahí, del catálogo de frascos (../catalogo/productos.js). */
+  function desdeCatalogo(id) {
+    const c = window.CATALOGO_ESSENCE && window.CATALOGO_ESSENCE.productos.find(function (x) { return x.id === id; });
+    if (!c) return null;
+    const primera = function (t) { return String(t || "").split(",")[0].trim(); };
+    return {
+      id: c.id, nombre: c.nombre, marca: c.marca, genero: c.genero,
+      notas: [primera(c.salida), primera(c.corazon), primera(c.fondo)].filter(Boolean),
+      foto: c.img ? "../catalogo/img/" + c.img : ""
+    };
+  }
+  function conStock(json, filas) {
+    const propios = {};
+    json.forEach(function (p) { if (p && p.id) propios[p.id] = p; });
+    const abiertos = {};
+    const lista = [];
+    filas.forEach(function (f) {
+      if (!f || !f.decant || abiertos[f.id]) return;
+      const base = propios[f.id] || desdeCatalogo(f.id);
+      if (!base || f.precio5 == null || f.precio10 == null) return;
+      abiertos[f.id] = true;
+      lista.push(Object.assign({}, base, { precio5: f.precio5, precio10: f.precio10, disponible: true }));
+    });
+    json.forEach(function (p) { if (p && p.id && !abiertos[p.id]) lista.push(Object.assign({}, p, { disponible: false })); });
+    return lista;
+  }
+  function mostrar(lista) {
+    perfumes = lista
+      .filter(function (p) { return p && p.nombre && (p.disponible || AJUSTES.mostrarAgotados); })
+      .sort(function (a, b) {
+        return (b.disponible === true) - (a.disponible === true) || a.nombre.localeCompare(b.nombre, "es");
+      });
+    pintar();
+  }
+
+  const pedirJson = fetch(AJUSTES.archivoPerfumes, { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (datos) {
-      perfumes = (Array.isArray(datos) ? datos : [])
-        .filter(function (p) { return p && p.nombre && (p.disponible || AJUSTES.mostrarAgotados); })
-        .sort(function (a, b) {
-          return (b.disponible === true) - (a.disponible === true) || a.nombre.localeCompare(b.nombre, "es");
-        });
-      pintar();
-    })
-    .catch(errorCarga);
+    .then(function (datos) { return Array.isArray(datos) ? datos : []; });
+  const pedirStock = window.EssenceStock ? window.EssenceStock.leer() : Promise.resolve(null);
+
+  Promise.all([pedirJson.catch(function () { return null; }), pedirStock]).then(function (r) {
+    const json = r[0], filas = r[1];
+    if (filas && filas.length) mostrar(conStock(json || [], filas));
+    else if (json) mostrar(json);
+    else errorCarga();
+  });
 
   filtros.forEach(function (b) {
     b.addEventListener("click", function () {

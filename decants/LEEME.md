@@ -19,6 +19,9 @@ decants/
 
 ## 1. Actualizar perfumes y precios
 
+> **Ahora los aromas salen solos de Mi stock.** Cuando abres un frasco para decants en Mi stock, aparece aquí con sus precios de 5 y 10 ml, y cuando se acaba sale como agotado. `perfumes.json` sirve para dos cosas: dar foto y notas propias a un aroma (si no, se toman del catálogo de frascos) y como respaldo si Mi stock no responde.
+
+
 Todo está en `perfumes.json`. Ábrelo con el Bloc de notas o VS Code. Cada perfume es un bloque así:
 
 ```json
