@@ -189,9 +189,9 @@
   .escala { width: 100%; max-width: 30rem; border-collapse: collapse; font-size: 15px; margin-bottom: .7rem; }
   .escala th { text-align: left; font-weight: 500; font-size: 13px; color: var(--texto-2); padding: 0 0 .5rem; }
   .escala td { padding: .55rem 0; border-top: 1px solid var(--linea); }
-  .escala td:last-child, .escala th:last-child { text-align: right; }
-  .escala td:last-child { font-family: var(--display); font-weight: 700; color: var(--lima); }
-  .escala tr:first-child td:last-child { color: var(--texto); }
+  .escala td:not(:first-child), .escala th:not(:first-child) { text-align: right; padding-left: .9rem; }
+  .escala td:not(:first-child) { font-family: var(--display); font-weight: 700; color: var(--lima); }
+  .escala tr:first-child td:not(:first-child), .escala td.igual { color: var(--texto); }
   .nota { font-size: 14px; color: var(--texto-2); margin-bottom: 2rem; max-width: 30rem; }
   .mayoreo .a-socios { display: inline-block; margin-top: 1.6rem; font-size: 15px; }
 
@@ -421,14 +421,14 @@
         <div class="mayoreo sube">
           <div class="texto">
             <h2>Mayoreo para revender</h2>
-            <p>Si vendes perfume en tu ciudad, en tu trabajo o en redes, te armamos tu pedido con precio especial. Desde 5 piezas baja el precio por pieza, y puedes combinar perfumes.</p>
+            <p>Si vendes perfume en tu ciudad, en tu trabajo o en redes, te armamos tu pedido con precio especial. En perfumes en stock el precio por pieza baja desde 5 piezas; en los de sobre pedido, desde 15. Puedes combinar perfumes.</p>
             <table class="escala">
-              <thead><tr><th scope="col">Piezas en tu pedido</th><th scope="col">Precio por pieza</th></tr></thead>
+              <thead><tr><th scope="col">Piezas en tu pedido</th><th scope="col">En stock</th><th scope="col">Sobre pedido</th></tr></thead>
               <tbody>
-                <tr><td>1 a 4</td><td>Precio público</td></tr>
-                <tr><td>5 a 14</td><td>Baja el precio</td></tr>
-                <tr><td>15 a 24</td><td>Baja más</td></tr>
-                <tr><td>25 o más</td><td>Tu mejor precio</td></tr>
+                <tr><td>1 a 4</td><td>Precio público</td><td>Precio público</td></tr>
+                <tr><td>5 a 14</td><td>Baja el precio</td><td class="igual">Precio público</td></tr>
+                <tr><td>15 a 24</td><td>Baja más</td><td>Baja el precio</td></tr>
+                <tr><td>25 o más</td><td>Tu mejor precio</td><td>Sigue bajando hasta 100 piezas</td></tr>
               </tbody>
             </table>
             <p class="nota">Puedes combinar diseñador y árabes; cuentan todas las piezas del pedido.</p>
@@ -550,7 +550,7 @@
         <div class="preguntas">
           <details name="faq"><summary>¿Los perfumes son originales?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>Sí, todos son originales: de diseñador y árabes.</p></details>
           <details name="faq"><summary>¿Hacen envíos?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>Sí, a todo México por paquetería con número de guía. El envío se cotiza por WhatsApp.</p></details>
-          <details name="faq"><summary>¿Desde cuántas piezas es mayoreo?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>Desde 5 piezas baja el precio por pieza, y puedes combinar perfumes. <a class="enlace" href="#mayoreo">Ver la escala de mayoreo</a>.</p></details>
+          <details name="faq"><summary>¿Desde cuántas piezas es mayoreo?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>En perfumes en stock, desde 5 piezas baja el precio por pieza; en los de sobre pedido, desde 15. Puedes combinar perfumes. <a class="enlace" href="#mayoreo">Ver la escala de mayoreo</a>.</p></details>
           <details name="faq"><summary>¿Cómo pago?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>En efectivo o por transferencia.</p></details>
           <details name="faq"><summary>¿Qué es un decant?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>Perfume original en atomizador pequeño, para probar antes de comprar el frasco. <a class="enlace" href="decants/">Ver decants</a>.</p></details>
           <details name="faq"><summary>¿Cómo me hago socio?<i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.6"/></svg></i></summary><p>Con tu primer pedido ya eres Socio. <a class="enlace" href="#socios">Conoce el Programa de Socios</a>.</p></details>
