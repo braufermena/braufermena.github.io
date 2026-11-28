@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600&family=Sacramento&display=swap">
 <link rel="preload" href="perfumes.json" as="fetch" type="application/json" crossorigin>
 
+<link rel="stylesheet" href="../catalogo/catalogo.css?v=vivo-1">
 <style>
 :root{
   --negro:#0C0C0C;
@@ -356,6 +357,42 @@ p{margin:0}
   .boton,.boton .circulo{transition:none}
 }
 
+/* ---------- carrito (estructura de ../catalogo/catalogo.css con los colores de esta página) ---------- */
+.cc{
+  --cc-texto:var(--blanco);--cc-suave:var(--blanco-70);--cc-linea:var(--linea-fuerte);--cc-superficie:var(--tarjeta);
+  --cc-foto:#FFFFFF;--cc-acento:var(--lima);--cc-sobre-acento:var(--tinta);--cc-campo:rgba(255,255,255,.03);
+  --cc-dialogo:var(--tarjeta);--cc-velo:rgba(0,0,0,.74);--cc-radio:22px;--cc-radio-control:999px;
+  --cc-display:var(--display);--cc-display-peso:400;--cc-display-mayus:uppercase;--cc-display-tracking:.01em;
+  font-family:var(--sans);
+}
+.cc .cc-d-nombre{font:400 1.9rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:0}
+.cc-c-foto .cc-sinfoto{color:#777;font-size:8px;letter-spacing:0;line-height:1.25}
+.cc-c-boton{font-family:var(--sans)}
+.con-carrito .wa-flotante{display:none} /* mientras hay carrito, el carrito ocupa el lugar del botón de WhatsApp */
+@media (min-width:1260px){.cc-c-boton{right:22px;bottom:24px}}
+.cc-c-codigo{display:grid;gap:.45rem}
+.cc-c-codigo label{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blanco-70)}
+.cc-c-codigo div{display:flex;gap:.5rem}
+.cc-c-codigo input{
+  flex:1;min-width:0;min-height:44px;padding:0 1rem;border-radius:999px;border:1.5px solid var(--linea-fuerte);
+  background:var(--cc-campo);color:var(--blanco);font:500 .95rem var(--sans);letter-spacing:.06em;text-transform:uppercase;caret-color:var(--lima);
+}
+.cc-c-codigo input::placeholder{color:var(--blanco-50);letter-spacing:.06em}
+.cc-c-codigo input:focus{outline:none;border-color:var(--lima)}
+.cc-c-codigo input[aria-invalid="true"]{border-color:var(--blanco)}
+.cc-c-codigo .cc-pedir{min-height:44px;border:0;cursor:pointer;font-family:var(--sans)}
+.cc-c-error{margin:0;font-size:.85rem;color:var(--blanco)}
+.cc-c-codigo-ok .cc-c-fila{align-items:center;font-size:.9rem}
+.cc-c-codigo-ok b{color:var(--lima)}
+.cc-c-desc b{color:var(--lima)}
+button.boton{font-family:inherit;cursor:pointer}
+.carrito-quitados{
+  position:fixed;z-index:70;left:50%;bottom:max(90px,calc(env(safe-area-inset-bottom) + 90px));transform:translateX(-50%);
+  width:max-content;max-width:calc(100% - 2 * var(--gutter));margin:0;padding:12px 18px;border-radius:16px;
+  background:var(--carbon);color:var(--blanco);font-size:.88rem;text-align:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.7);
+}
+.carrito-quitados[hidden]{display:none}
+
 /* ---------- descuento por escanear la tarjeta (?tarjeta=1) ---------- */
 .franja-codigo{
   position:fixed;top:0;left:0;right:0;z-index:40;margin:0;background:var(--carbon);color:var(--blanco);border-bottom:1px solid var(--linea-fuerte);
@@ -606,9 +643,17 @@ html:has(.aviso-tarjeta[open]){overflow:hidden}
     <p class="aviso-codigo"><span class="sr">Tu código: </span><span id="aviso-codigo">TARJETA10</span></p>
     <p class="aviso-vence" id="aviso-vence"></p>
     <p class="aviso-chico">Elige tu aroma, toca “Pedir” y tu código se agrega solo al mensaje de WhatsApp.</p>
-    <button type="button" class="boton boton--principal aviso-ver" autofocus>Ver decants<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></button>
+    <button type="button" class="boton boton--principal aviso-ver" autofocus data-aviso-ver>Ver decants<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></button>
   </div>
 </dialog>
+
+<!-- Carrito de decants: usa la estructura del carrito de la página principal (../catalogo/catalogo.css) -->
+<div class="cc" id="carrito-decants">
+  <button type="button" class="cc-c-boton" aria-haspopup="dialog" hidden></button>
+  <dialog class="cc-dialogo cc-c-panel" aria-labelledby="cc-c-titulo"></dialog>
+  <p class="cc-oculto" aria-live="polite"></p>
+</div>
+<p class="carrito-quitados" id="carrito-quitados" role="status" hidden></p>
 
 <script src="../catalogo/productos.js?v=vivo-1"></script>
 <script src="../catalogo/stock.js?v=vivo-1"></script>
@@ -730,6 +775,223 @@ const AJUSTES = {
     if (typeof aviso.showModal === "function") aviso.showModal();
   }
 
+  /* --- carrito de decants (mismo diseño y comportamiento que el de la página principal) ---
+     Se guarda en este celular. El código TARJETA10-DDMM descuenta $10 una sola vez por pedido;
+     la página solo arma el mensaje, el cobro lo confirma Essence & Co por WhatsApp. */
+  const carrito = (function () {
+    const CLAVE = "ec_carrito_decants";
+    const MONTO = 10;
+    const ICONO_BOLSA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l-.8 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3L4.5 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+    const ICONO_CERRAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    const raizCarrito = document.getElementById("carrito-decants");
+    const boton = raizCarrito.querySelector(".cc-c-boton");
+    const panel = raizCarrito.querySelector(".cc-c-panel");
+    const aviso = raizCarrito.querySelector(".cc-oculto");
+    const quitados = document.getElementById("carrito-quitados");
+    let items = {};        // "id|ml" -> cantidad
+    let codigoManual = ""; // código escrito a mano (si no hay uno de la tarjeta)
+    let errorCodigo = false;
+    let listo = false;     // ya cargaron los aromas
+
+    try {
+      const g = JSON.parse(localStorage.getItem(CLAVE) || "{}");
+      if (g && typeof g.items === "object") Object.keys(g.items).forEach(function (k) {
+        const n = parseInt(g.items[k], 10);
+        if (/^[^|]+\|(5|10)$/.test(k) && n > 0) items[k] = Math.min(n, 99);
+      });
+      if (g && typeof g.codigo === "string") codigoManual = g.codigo;
+    } catch (e) {}
+    function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify({ items: items, codigo: codigoManual })); } catch (e) {} }
+
+    // TARJETA10-DDMM con fecha que no ha pasado (y que no esté a más de 7 días: así se generan)
+    function validar(texto) {
+      const m = String(texto || "").trim().toUpperCase().match(/^TARJETA10-(\d{2})(\d{2})$/);
+      if (!m) return null;
+      const dia = Number(m[1]), mes = Number(m[2]) - 1, ahora = new Date();
+      for (let anio = ahora.getFullYear(); anio <= ahora.getFullYear() + 1; anio++) {
+        const fin = new Date(anio, mes, dia, 23, 59, 59);
+        if (fin.getMonth() !== mes || fin.getDate() !== dia) return null;
+        if (fin >= ahora && fin - ahora <= (DESCUENTO.dias + 1) * 864e5) {
+          return { codigo: m[0], fecha: fin.toLocaleDateString("es-MX", { day: "numeric", month: "long" }) };
+        }
+      }
+      return null;
+    }
+    function codigoAplicado() {
+      if (conDescuento()) return { codigo: codigo, fecha: fechaVence, deTarjeta: true };
+      return codigoManual ? validar(codigoManual) : null;
+    }
+
+    function porId(id) { return perfumes.find(function (p) { return p.id === id && p.disponible; }); }
+    function lineas() {
+      return Object.keys(items).map(function (k) {
+        const partes = k.split("|"), p = porId(partes[0]), ml = Number(partes[1]);
+        if (!p) return null;
+        const unitario = ml === 10 ? p.precio10 : p.precio5;
+        return { clave: k, p: p, ml: ml, n: items[k], unitario: unitario, total: unitario * items[k] };
+      }).filter(Boolean);
+    }
+    function piezas() { return lineas().reduce(function (s, l) { return s + l.n; }, 0); }
+    function cuentas() {
+      const ls = lineas();
+      const subtotal = ls.reduce(function (s, l) { return s + l.total; }, 0);
+      const cod = ls.length ? codigoAplicado() : null;
+      const descuento = cod ? Math.min(MONTO, subtotal) : 0;
+      return { lineas: ls, subtotal: subtotal, cod: cod, descuento: descuento, total: subtotal - descuento };
+    }
+
+    function mensaje() {
+      const c = cuentas();
+      const t = ["Hola Essence & Co, quiero estos decants:"];
+      c.lineas.forEach(function (l) { t.push("• " + l.p.nombre + " " + l.ml + " ml × " + l.n + " — " + precio(l.total)); });
+      if (c.descuento) {
+        t.push("Subtotal: " + precio(c.subtotal));
+        t.push("Código " + c.cod.codigo + " (vence el " + c.cod.fecha + "): −" + precio(c.descuento));
+      }
+      t.push("Total: " + precio(c.total));
+      return t.join("\n");
+    }
+
+    function pintarBoton() {
+      const n = listo ? piezas() : 0;
+      boton.hidden = n === 0;
+      document.body.classList.toggle("con-carrito", n > 0); // el carrito toma el lugar del botón de WhatsApp
+      if (!n) return;
+      boton.innerHTML = ICONO_BOLSA + "<span>" + precio(cuentas().total) + "</span><b>" + n + "</b>";
+      boton.setAttribute("aria-label", "Ver tu carrito: " + (n === 1 ? "1 decant" : n + " decants") + ", total " + precio(cuentas().total));
+    }
+
+    function pintarPanel() {
+      const c = cuentas();
+      let codigoHtml = "";
+      if (c.lineas.length) {
+        if (c.cod) {
+          codigoHtml =
+            '<div class="cc-c-codigo-ok"><p class="cc-c-fila"><span>Código <b>' + esc(c.cod.codigo) + "</b> aplicado · vence el " + esc(c.cod.fecha) + "</span>" +
+            (c.cod.deTarjeta ? "" : '<button type="button" class="cc-detalles" data-quitar-codigo>Quitar</button>') + "</p></div>";
+        } else {
+          codigoHtml =
+            '<form class="cc-c-codigo" data-codigo novalidate><label for="cc-c-campo">¿Tienes código?</label>' +
+            '<div><input id="cc-c-campo" name="codigo" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TARJETA10-DDMM" value="' + esc(errorCodigo ? codigoManual : "") + '"' + (errorCodigo ? ' aria-invalid="true" aria-describedby="cc-c-error"' : "") + ">" +
+            '<button type="submit" class="cc-pedir">Aplicar</button></div>' +
+            (errorCodigo ? '<p class="cc-c-error" id="cc-c-error" role="alert">Código no válido o vencido</p>' : "") + "</form>";
+        }
+      }
+      panel.innerHTML =
+        '<div class="cc-c">' +
+          '<div class="cc-c-cabeza"><h3 class="cc-d-nombre" id="cc-c-titulo">Tu pedido</h3>' +
+            '<button type="button" class="cc-cerrar" aria-label="Cerrar">' + ICONO_CERRAR + "</button></div>" +
+          (c.lineas.length
+            ? '<ul class="cc-c-lista">' + c.lineas.map(function (l) {
+                const foto = l.p.foto ? '<img src="' + esc(l.p.foto) + '" alt="" loading="lazy">' : '<span class="cc-sinfoto">Foto próximamente</span>';
+                return '<li class="cc-c-item">' +
+                  '<div class="cc-c-foto">' + foto + "</div>" +
+                  '<div class="cc-c-info">' +
+                    '<p class="cc-marca">' + esc(l.p.marca) + "</p>" +
+                    '<p class="cc-c-nombre">' + esc(l.p.nombre) + "</p>" +
+                    '<p class="cc-meta">' + l.ml + " ml · " + precio(l.unitario) + " c/u</p>" +
+                    '<div class="cc-c-cant">' +
+                      '<button type="button" data-menos="' + esc(l.clave) + '" aria-label="Quitar uno de ' + esc(l.p.nombre) + " " + l.ml + ' ml">−</button>' +
+                      "<span>" + l.n + "</span>" +
+                      '<button type="button" data-mas="' + esc(l.clave) + '" aria-label="Agregar otro de ' + esc(l.p.nombre) + " " + l.ml + ' ml">+</button>' +
+                      '<button type="button" class="cc-detalles" data-quitar="' + esc(l.clave) + '">Quitar</button>' +
+                    "</div>" +
+                  "</div>" +
+                  '<p class="cc-c-linea">' + precio(l.total) + "</p>" +
+                "</li>";
+              }).join("") + "</ul>" +
+              codigoHtml +
+              '<p class="cc-c-letra">Te confirmamos existencias y la entrega por WhatsApp antes de pagar.</p>' +
+              '<button type="button" class="cc-detalles cc-c-vaciar" data-vaciar>Vaciar carrito</button>' +
+              '<div class="cc-c-resumen">' +
+                '<p class="cc-c-fila"><span>Subtotal</span><b>' + precio(c.subtotal) + "</b></p>" +
+                (c.descuento ? '<p class="cc-c-fila cc-c-desc"><span>Descuento tarjeta</span><b>−' + precio(c.descuento) + "</b></p>" : "") +
+                '<p class="cc-c-fila cc-c-total"><span>Total · ' + (piezas() === 1 ? "1 decant" : piezas() + " decants") + "</span><b>" + precio(c.total) + "</b></p>" +
+                '<a class="cc-pedir cc-pedir--grande cc-c-enviar" target="_blank" rel="noopener" href="' + esc(wa(mensaje())) + '">Enviar pedido por WhatsApp</a>' +
+              "</div>"
+            : '<p class="cc-c-vacio">Tu carrito está vacío. Elige 5 o 10 ml en un aroma y toca “Agregar”.</p>') +
+        "</div>";
+    }
+
+    function cambio(foco) {
+      guardar(); pintarBoton();
+      if (panel.open) {
+        pintarPanel();
+        const f = foco && panel.querySelector(foco);
+        (f || panel.querySelector(".cc-cerrar")).focus();
+      }
+    }
+    function abrir() {
+      errorCodigo = false;
+      pintarPanel();
+      if (typeof panel.showModal === "function") panel.showModal(); else panel.setAttribute("open", "");
+    }
+
+    boton.addEventListener("click", abrir);
+    panel.addEventListener("click", function (e) {
+      if (e.target === panel || e.target.closest(".cc-cerrar")) { panel.close(); return; }
+      const b = e.target.closest("button");
+      if (!b) return;
+      let k;
+      if ((k = b.getAttribute("data-mas"))) { items[k] = Math.min((items[k] || 0) + 1, 99); cambio('[data-mas="' + k + '"]'); }
+      else if ((k = b.getAttribute("data-menos"))) {
+        items[k] = (items[k] || 0) - 1;
+        if (items[k] <= 0) { delete items[k]; cambio(); } else cambio('[data-menos="' + k + '"]');
+      }
+      else if ((k = b.getAttribute("data-quitar"))) { delete items[k]; cambio(); }
+      else if (b.hasAttribute("data-vaciar")) { items = {}; cambio(); }
+      else if (b.hasAttribute("data-quitar-codigo")) { codigoManual = ""; errorCodigo = false; cambio("#cc-c-campo"); }
+    });
+    panel.addEventListener("submit", function (e) {
+      if (!e.target.matches("[data-codigo]")) return;
+      e.preventDefault();
+      const texto = e.target.elements.codigo.value;
+      const ok = validar(texto);
+      codigoManual = ok ? ok.codigo : String(texto || "").trim().toUpperCase();
+      errorCodigo = !ok;
+      if (!ok) { pintarPanel(); const campo = panel.querySelector("#cc-c-campo"); campo.focus(); campo.select(); codigoManual = ""; guardar(); return; }
+      cambio("[data-quitar-codigo]");
+      aviso.textContent = "Código aplicado: −$10.";
+    });
+    addEventListener("storage", function (e) { if (e.key === CLAVE) location.reload(); });
+
+    return {
+      agregar: function (id, ml) {
+        const k = id + "|" + (ml === 10 ? 10 : 5);
+        items[k] = Math.min((items[k] || 0) + 1, 99);
+        cambio();
+        const p = porId(id);
+        aviso.textContent = (p ? p.nombre : "Decant") + " " + ml + " ml agregado. Llevas " + piezas() + (piezas() === 1 ? " decant." : " decants.");
+        boton.classList.remove("cc-c-salta"); void boton.offsetWidth; boton.classList.add("cc-c-salta");
+      },
+      // Cuando cargan los aromas: se quitan los que ya no están disponibles
+      sincronizar: function () {
+        listo = true;
+        const fuera = [];
+        let sinNombre = false;
+        Object.keys(items).forEach(function (k) {
+          const id = k.split("|")[0];
+          if (!porId(id)) {
+            const p = perfumes.find(function (x) { return x.id === id; });
+            if (!p) sinNombre = true;
+            else if (fuera.indexOf(p.nombre) < 0) fuera.push(p.nombre);
+            delete items[k];
+          }
+        });
+        guardar(); pintarBoton();
+        if (fuera.length || sinNombre) {
+          const y = fuera.length > 1 ? fuera.slice(0, -1).join(", ") + " y " + fuera[fuera.length - 1] : fuera[0];
+          quitados.textContent = fuera.length
+            ? "Quitamos del carrito " + y + (fuera.length === 1 && !sinNombre ? " porque se agotó." : " porque se agotaron.")
+            : "Quitamos del carrito un aroma que ya no está disponible.";
+          quitados.hidden = false;
+          clearTimeout(quitados._t);
+          quitados._t = setTimeout(function () { quitados.hidden = true; }, 6000);
+        }
+      }
+    };
+  })();
+
   function tarjeta(p, i) {
     const art = document.createElement("article");
     art.className = "perfume sube" + (p.disponible ? "" : " agotado");
@@ -748,15 +1010,20 @@ const AJUSTES = {
         '<label><input type="radio" name="' + g + '" value="10"><span>10 ml <b>' + precio(p.precio10) + "</b></span></label>" +
         "</fieldset>" +
         (conDescuento() ? '<p class="con-codigo">−$10 con tu código ' + codigo + "</p>" : "") +
-        '<a class="boton boton--principal" target="_blank" rel="noopener" href="' + esc(wa(msgPedido(p, 5))) + '" aria-label="Pedir ' + esc(p.nombre) + ' por WhatsApp">Pedir<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>';
+        '<button type="button" class="boton boton--principal" data-agregar="' + esc(p.id) + '" aria-label="Agregar ' + esc(p.nombre) + ' al carrito"><span class="texto-boton">Agregar</span><span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></button>';
     } else {
       pie = '<p class="precios"><span>5 ml · ' + precio(p.precio5) + "</span><span>10 ml · " + precio(p.precio10) + "</span></p>";
     }
     art.innerHTML = foto + '<div class="cuerpo"><p class="marca">' + esc(p.marca) + " · " + esc(p.genero) + "</p><h3>" + esc(p.nombre) + '</h3><p class="notas">' + notas + "</p>" + pie + "</div>";
     if (p.disponible) {
-      const boton = art.querySelector(".boton");
-      art.querySelectorAll("input").forEach(function (r) {
-        r.addEventListener("change", function () { boton.href = wa(msgPedido(p, r.value)); });
+      const boton = art.querySelector("[data-agregar]");
+      boton.addEventListener("click", function () {
+        const medida = art.querySelector("input:checked");
+        carrito.agregar(p.id, medida ? Number(medida.value) : 5);
+        const texto = boton.querySelector(".texto-boton");
+        texto.textContent = "Agregado ✓";
+        clearTimeout(boton._t);
+        boton._t = setTimeout(function () { texto.textContent = "Agregar"; }, 1400);
       });
     }
     return art;
@@ -825,6 +1092,7 @@ const AJUSTES = {
         return (b.disponible === true) - (a.disponible === true) || a.nombre.localeCompare(b.nombre, "es");
       });
     pintar();
+    carrito.sincronizar();
   }
 
   const pedirJson = fetch(AJUSTES.archivoPerfumes, { cache: "no-cache" })
