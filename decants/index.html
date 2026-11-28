@@ -384,6 +384,7 @@ p{margin:0}
   display:inline-block;margin:4px 0;padding:8px 18px;border:1.5px dashed var(--lima);border-radius:999px;
   color:var(--lima);font:400 1.35rem/1 var(--display);letter-spacing:.12em;user-select:all;
 }
+.aviso-vence{font-size:.8rem;color:var(--blanco-70);margin:-8px 0 2px}
 .aviso-chico{font-size:.82rem;color:var(--blanco-50);max-width:32ch;margin:0}
 .aviso-ver{margin-top:6px;min-height:48px;cursor:pointer;font-family:inherit}
 @media (prefers-reduced-motion:no-preference){
@@ -602,7 +603,8 @@ html:has(.aviso-tarjeta[open]){overflow:hidden}
     <p class="aviso-gracias" aria-hidden="true">gracias</p>
     <h2 class="aviso-titulo" id="aviso-titulo"><span class="sr">Gracias. </span>Tienes $10 de descuento</h2>
     <p class="aviso-texto" id="aviso-texto">En tu primer decant de 5 o 10 ml, por haber escaneado la tarjeta. Válido 7 días.</p>
-    <p class="aviso-codigo"><span class="sr">Tu código: </span>TARJETA10</p>
+    <p class="aviso-codigo"><span class="sr">Tu código: </span><span id="aviso-codigo">TARJETA10</span></p>
+    <p class="aviso-vence" id="aviso-vence"></p>
     <p class="aviso-chico">Elige tu aroma, toca “Pedir” y tu código se agrega solo al mensaje de WhatsApp.</p>
     <button type="button" class="boton boton--principal aviso-ver" autofocus>Ver decants<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></button>
   </div>
@@ -669,18 +671,19 @@ const AJUSTES = {
   const precio = function (n) { return "$" + Number(n).toLocaleString("es-MX"); };
   const wa = function (msg) { return "https://wa.me/" + AJUSTES.whatsapp + "?text=" + encodeURIComponent(msg); };
   /* --- descuento por escanear la tarjeta: el QR abre la página con ?tarjeta=1 ---
-     Queda activo 7 días en ese celular. La página solo lo muestra y agrega el código
-     al mensaje de WhatsApp; el descuento lo aplica Essence & Co al cobrar. */
-  const DESCUENTO = { codigo: "TARJETA10", dias: 7, clave: "ec_descuento_tarjeta" };
-  let venceDescuento = null;
+     Queda activo 7 días en ese celular, con el código TARJETA10-DDMM (día y mes en que vence).
+     Se guarda la fecha del primer escaneo y nunca se reinicia, aunque vuelva a escanear.
+     La página solo lo muestra y agrega el código al mensaje de WhatsApp; el descuento lo aplica Essence & Co al cobrar. */
+  const DESCUENTO = { prefijo: "TARJETA10", dias: 7, clave: "ec_descuento_tarjeta" };
+  let venceDescuento = null; // fecha de vencimiento del primer escaneo (aunque ya haya pasado)
   try {
     const v = Number(localStorage.getItem(DESCUENTO.clave));
-    if (v > Date.now()) venceDescuento = v;
+    if (v > 0) venceDescuento = v;
   } catch (e) {}
   let mostrarAviso = false;
   const parametros = new URLSearchParams(location.search);
   if (parametros.has("tarjeta")) {
-    if (parametros.get("tarjeta") === "1" && !venceDescuento) {
+    if (parametros.get("tarjeta") === "1" && venceDescuento === null) {
       venceDescuento = Date.now() + DESCUENTO.dias * 864e5;
       try { localStorage.setItem(DESCUENTO.clave, String(venceDescuento)); } catch (e) {}
       mostrarAviso = true;
@@ -691,14 +694,19 @@ const AJUSTES = {
     try { history.replaceState(null, "", location.pathname + (resto ? "?" + resto : "") + location.hash); } catch (e) {}
   }
   const conDescuento = function () { return venceDescuento !== null && venceDescuento > Date.now(); };
-  const conCodigo = function (msg) { return conDescuento() ? msg + " Uso mi código " + DESCUENTO.codigo + " de la tarjeta." : msg; };
+  const dosCifras = function (n) { return String(n).padStart(2, "0"); };
+  const fechaVence = venceDescuento === null ? "" : new Date(venceDescuento).toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+  const codigo = venceDescuento === null ? "" : (function () {
+    const d = new Date(venceDescuento);
+    return DESCUENTO.prefijo + "-" + dosCifras(d.getDate()) + dosCifras(d.getMonth() + 1);
+  })();
+  const conCodigo = function (msg) { return conDescuento() ? msg + " Uso mi código " + codigo + " (vence el " + fechaVence + ")." : msg; };
 
   const msgPedido = function (p, ml) { return conCodigo("Hola Essence & Co, quiero el decant de " + p.nombre + " en " + ml + " ml."); };
 
   if (conDescuento()) {
-    const fecha = new Date(venceDescuento).toLocaleDateString("es-MX", { day: "numeric", month: "long" });
     const franja = document.getElementById("franja-codigo");
-    franja.innerHTML = "Tu código <b>" + DESCUENTO.codigo + "</b> · $10 de descuento · vence el " + fecha;
+    franja.innerHTML = "Tu código <b>" + codigo + "</b> · $10 de descuento · vence el " + fechaVence;
     franja.hidden = false;
     // La franja va fija arriba: se le deja su espacio y los saltos a una sección (#aromas) no quedan debajo
     const ajustarFranja = function () {
@@ -712,6 +720,8 @@ const AJUSTES = {
   }
   if (mostrarAviso) {
     const aviso = document.getElementById("aviso-tarjeta");
+    document.getElementById("aviso-codigo").textContent = codigo;
+    document.getElementById("aviso-vence").textContent = "vence el " + fechaVence;
     const cerrar = function () { if (aviso.open) aviso.close(); };
     aviso.querySelector(".aviso-cerrar").addEventListener("click", cerrar);
     aviso.querySelector(".aviso-ver").addEventListener("click", cerrar);
@@ -737,7 +747,7 @@ const AJUSTES = {
         '<label><input type="radio" name="' + g + '" value="5" checked><span>5 ml <b>' + precio(p.precio5) + "</b></span></label>" +
         '<label><input type="radio" name="' + g + '" value="10"><span>10 ml <b>' + precio(p.precio10) + "</b></span></label>" +
         "</fieldset>" +
-        (conDescuento() ? '<p class="con-codigo">−$10 con tu código ' + DESCUENTO.codigo + "</p>" : "") +
+        (conDescuento() ? '<p class="con-codigo">−$10 con tu código ' + codigo + "</p>" : "") +
         '<a class="boton boton--principal" target="_blank" rel="noopener" href="' + esc(wa(msgPedido(p, 5))) + '" aria-label="Pedir ' + esc(p.nombre) + ' por WhatsApp">Pedir<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>';
     } else {
       pie = '<p class="precios"><span>5 ml · ' + precio(p.precio5) + "</span><span>10 ml · " + precio(p.precio10) + "</span></p>";
