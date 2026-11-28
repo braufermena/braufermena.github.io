@@ -1605,7 +1605,7 @@
       "rango_precio": "Medio",
       "se_parece_a": "",
       "nuevo": false,
-      "imagen": null,
+      "imagen": "img/armaf-odyssey-dubai-chocolat-gourmand.webp",
       "imagen_url_respaldo": null,
       "entrega": "sobre_pedido"
     },
@@ -2639,7 +2639,7 @@
       "rango_precio": "Premium",
       "se_parece_a": "",
       "nuevo": false,
-      "imagen": null,
+      "imagen": "img/carolina-herrera-212-vip-edp-mujer.webp",
       "imagen_url_respaldo": null,
       "entrega": "sobre_pedido"
     },
@@ -2870,7 +2870,7 @@
       "rango_precio": "Medio",
       "se_parece_a": "",
       "nuevo": false,
-      "imagen": null,
+      "imagen": "img/jesus-del-pozo-halloween-edt-women.webp",
       "imagen_url_respaldo": null,
       "entrega": "sobre_pedido"
     }
