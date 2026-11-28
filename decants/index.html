@@ -355,6 +355,44 @@ p{margin:0}
   .js-mov .barra i{transition:none;transform:none}
   .boton,.boton .circulo{transition:none}
 }
+
+/* ---------- descuento por escanear la tarjeta (?tarjeta=1) ---------- */
+.franja-codigo{
+  position:fixed;top:0;left:0;right:0;z-index:40;margin:0;background:var(--carbon);color:var(--blanco);border-bottom:1px solid var(--linea-fuerte);
+  padding:9px var(--gutter);text-align:center;font:500 .8rem/1.4 var(--sans);letter-spacing:.02em;
+}
+.franja-codigo b{color:var(--lima);font-weight:600;letter-spacing:.08em}
+.franja-codigo[hidden]{display:none}
+.con-codigo{margin:-6px 0 14px;font-size:.82rem;color:var(--lima)}
+
+.aviso-tarjeta{
+  width:min(420px,calc(100% - 2 * var(--gutter)));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:28px;
+  background:var(--carbon);color:var(--blanco);box-shadow:0 30px 80px -20px rgba(0,0,0,.9);overflow:auto;
+}
+.aviso-tarjeta::backdrop{background:rgba(0,0,0,.74)}
+.aviso-caja{position:relative;display:grid;justify-items:center;gap:14px;padding:44px 24px 28px;text-align:center}
+.aviso-cerrar{
+  position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;
+  background:transparent;color:var(--blanco-70);cursor:pointer;
+}
+.aviso-cerrar svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+@media (hover:hover){.aviso-cerrar:hover{color:var(--blanco);background:rgba(255,255,255,.08)}}
+.aviso-gracias{font:400 3.6rem/1 var(--script);color:var(--blanco);text-shadow:var(--neon);transform:rotate(-8deg);margin:0 0 4px}
+.aviso-titulo{font:400 clamp(2rem,9vw,2.6rem)/1 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--blanco);margin:0;text-wrap:balance}
+.aviso-texto{color:var(--blanco-70);font-size:1rem;max-width:30ch;margin:0}
+.aviso-codigo{
+  display:inline-block;margin:4px 0;padding:8px 18px;border:1.5px dashed var(--lima);border-radius:999px;
+  color:var(--lima);font:400 1.35rem/1 var(--display);letter-spacing:.12em;user-select:all;
+}
+.aviso-chico{font-size:.82rem;color:var(--blanco-50);max-width:32ch;margin:0}
+.aviso-ver{margin-top:6px;min-height:48px;cursor:pointer;font-family:inherit}
+@media (prefers-reduced-motion:no-preference){
+  .aviso-tarjeta[open]{animation:aviso-entra .45s var(--salida)}
+  .aviso-tarjeta[open]::backdrop{animation:aviso-velo .3s ease-out}
+}
+@keyframes aviso-entra{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@keyframes aviso-velo{from{opacity:0}}
+html:has(.aviso-tarjeta[open]){overflow:hidden}
 </style>
 </head>
 <body>
@@ -377,6 +415,9 @@ p{margin:0}
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 </svg>
 
+<!-- Descuento por escanear la tarjeta: solo se ve si el QR abrió la página con ?tarjeta=1 (ver el script) -->
+<p class="franja-codigo" id="franja-codigo" role="status" hidden></p>
+
 <main>
 
 <!-- 5.1 HERO: igual a la tarjeta -->
@@ -394,7 +435,7 @@ p{margin:0}
         <p class="subtitulo">Perfumes 100% originales en tamaño pequeño.</p>
         <div class="botones">
           <a class="boton boton--principal" href="#aromas">Ver aromas y precios<span class="circulo"><svg class="icono"><use href="#i-flecha"/></svg></span></a>
-          <a class="boton" href="https://wa.me/524761102899?text=Hola%20Essence%20%26%20Co%2C%20quiero%20pedir%20un%20decant." target="_blank" rel="noopener">Pedir por WhatsApp<span class="circulo"><svg class="icono"><use href="#i-flecha"/></svg></span></a>
+          <a class="boton" href="https://wa.me/524761102899?text=Hola%20Essence%20%26%20Co%2C%20quiero%20pedir%20un%20decant." target="_blank" rel="noopener" data-wa-codigo="Hola Essence & Co, quiero pedir un decant.">Pedir por WhatsApp<span class="circulo"><svg class="icono"><use href="#i-flecha"/></svg></span></a>
         </div>
       </div>
     </div>
@@ -553,7 +594,19 @@ p{margin:0}
   <a href="https://wa.me/524761102899" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icono-marca"><use href="#i-whatsapp"/></svg></a>
 </aside>
 
-<a class="wa-flotante" href="https://wa.me/524761102899?text=Hola%20Essence%20%26%20Co%2C%20quiero%20pedir%20un%20decant." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="icono-marca"><use href="#i-whatsapp"/></svg></a>
+<a class="wa-flotante" href="https://wa.me/524761102899?text=Hola%20Essence%20%26%20Co%2C%20quiero%20pedir%20un%20decant." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-wa-codigo="Hola Essence & Co, quiero pedir un decant."><svg class="icono-marca"><use href="#i-whatsapp"/></svg></a>
+
+<dialog class="aviso-tarjeta" id="aviso-tarjeta" aria-labelledby="aviso-titulo" aria-describedby="aviso-texto">
+  <div class="aviso-caja">
+    <button type="button" class="aviso-cerrar" aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <p class="aviso-gracias" aria-hidden="true">gracias</p>
+    <h2 class="aviso-titulo" id="aviso-titulo"><span class="sr">Gracias. </span>Tienes $10 de descuento</h2>
+    <p class="aviso-texto" id="aviso-texto">En tu primer decant de 5 o 10 ml, por haber escaneado la tarjeta. Válido 7 días.</p>
+    <p class="aviso-codigo"><span class="sr">Tu código: </span>TARJETA10</p>
+    <p class="aviso-chico">Elige tu aroma, toca “Pedir” y tu código se agrega solo al mensaje de WhatsApp.</p>
+    <button type="button" class="boton boton--principal aviso-ver" autofocus>Ver decants<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></button>
+  </div>
+</dialog>
 
 <script src="../catalogo/productos.js?v=vivo-1"></script>
 <script src="../catalogo/stock.js?v=vivo-1"></script>
@@ -615,7 +668,57 @@ const AJUSTES = {
   const esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   const precio = function (n) { return "$" + Number(n).toLocaleString("es-MX"); };
   const wa = function (msg) { return "https://wa.me/" + AJUSTES.whatsapp + "?text=" + encodeURIComponent(msg); };
-  const msgPedido = function (p, ml) { return "Hola Essence & Co, quiero el decant de " + p.nombre + " en " + ml + " ml."; };
+  /* --- descuento por escanear la tarjeta: el QR abre la página con ?tarjeta=1 ---
+     Queda activo 7 días en ese celular. La página solo lo muestra y agrega el código
+     al mensaje de WhatsApp; el descuento lo aplica Essence & Co al cobrar. */
+  const DESCUENTO = { codigo: "TARJETA10", dias: 7, clave: "ec_descuento_tarjeta" };
+  let venceDescuento = null;
+  try {
+    const v = Number(localStorage.getItem(DESCUENTO.clave));
+    if (v > Date.now()) venceDescuento = v;
+  } catch (e) {}
+  let mostrarAviso = false;
+  const parametros = new URLSearchParams(location.search);
+  if (parametros.has("tarjeta")) {
+    if (parametros.get("tarjeta") === "1" && !venceDescuento) {
+      venceDescuento = Date.now() + DESCUENTO.dias * 864e5;
+      try { localStorage.setItem(DESCUENTO.clave, String(venceDescuento)); } catch (e) {}
+      mostrarAviso = true;
+    }
+    // Se quita de la dirección para que, si comparten el link, no se comparta el descuento
+    parametros.delete("tarjeta");
+    const resto = parametros.toString();
+    try { history.replaceState(null, "", location.pathname + (resto ? "?" + resto : "") + location.hash); } catch (e) {}
+  }
+  const conDescuento = function () { return venceDescuento !== null && venceDescuento > Date.now(); };
+  const conCodigo = function (msg) { return conDescuento() ? msg + " Uso mi código " + DESCUENTO.codigo + " de la tarjeta." : msg; };
+
+  const msgPedido = function (p, ml) { return conCodigo("Hola Essence & Co, quiero el decant de " + p.nombre + " en " + ml + " ml."); };
+
+  if (conDescuento()) {
+    const fecha = new Date(venceDescuento).toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+    const franja = document.getElementById("franja-codigo");
+    franja.innerHTML = "Tu código <b>" + DESCUENTO.codigo + "</b> · $10 de descuento · vence el " + fecha;
+    franja.hidden = false;
+    // La franja va fija arriba: se le deja su espacio y los saltos a una sección (#aromas) no quedan debajo
+    const ajustarFranja = function () {
+      document.body.style.paddingTop = franja.offsetHeight + "px";
+      raiz.style.scrollPaddingTop = (franja.offsetHeight + 16) + "px";
+    };
+    ajustarFranja();
+    if ("ResizeObserver" in window) new ResizeObserver(ajustarFranja).observe(franja);
+    else addEventListener("resize", ajustarFranja);
+    document.querySelectorAll("[data-wa-codigo]").forEach(function (a) { a.href = wa(conCodigo(a.dataset.waCodigo)); });
+  }
+  if (mostrarAviso) {
+    const aviso = document.getElementById("aviso-tarjeta");
+    const cerrar = function () { if (aviso.open) aviso.close(); };
+    aviso.querySelector(".aviso-cerrar").addEventListener("click", cerrar);
+    aviso.querySelector(".aviso-ver").addEventListener("click", cerrar);
+    aviso.addEventListener("click", function (e) { if (e.target === aviso) cerrar(); }); // toque fuera del aviso
+    aviso.addEventListener("close", function () { scrollTo(0, 0); });
+    if (typeof aviso.showModal === "function") aviso.showModal();
+  }
 
   function tarjeta(p, i) {
     const art = document.createElement("article");
@@ -634,6 +737,7 @@ const AJUSTES = {
         '<label><input type="radio" name="' + g + '" value="5" checked><span>5 ml <b>' + precio(p.precio5) + "</b></span></label>" +
         '<label><input type="radio" name="' + g + '" value="10"><span>10 ml <b>' + precio(p.precio10) + "</b></span></label>" +
         "</fieldset>" +
+        (conDescuento() ? '<p class="con-codigo">−$10 con tu código ' + DESCUENTO.codigo + "</p>" : "") +
         '<a class="boton boton--principal" target="_blank" rel="noopener" href="' + esc(wa(msgPedido(p, 5))) + '" aria-label="Pedir ' + esc(p.nombre) + ' por WhatsApp">Pedir<span class="circulo"><svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg></span></a>';
     } else {
       pie = '<p class="precios"><span>5 ml · ' + precio(p.precio5) + "</span><span>10 ml · " + precio(p.precio10) + "</span></p>";
