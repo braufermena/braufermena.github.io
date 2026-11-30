@@ -1789,15 +1789,15 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1140,
+      "precio": 1240,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1140
+          "precio_por_pieza": 1240
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1140
+          "precio_por_pieza": 1240
         },
         {
           "piezas": "15-24",
@@ -1846,15 +1846,15 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 925,
+      "precio": 1050,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 925
+          "precio_por_pieza": 1050
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 925
+          "precio_por_pieza": 1050
         },
         {
           "piezas": "15-24",
@@ -2018,15 +2018,15 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "150 ml",
-      "precio": 1955,
+      "precio": 1980,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1955
+          "precio_por_pieza": 1980
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1955
+          "precio_por_pieza": 1980
         },
         {
           "piezas": "15-24",
@@ -2134,15 +2134,15 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "125 ml",
-      "precio": 2195,
+      "precio": 2350,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 2195
+          "precio_por_pieza": 2350
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2195
+          "precio_por_pieza": 2350
         },
         {
           "piezas": "15-24",
@@ -2250,15 +2250,15 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 2775,
+      "precio": 2850,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 2775
+          "precio_por_pieza": 2850
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2775
+          "precio_por_pieza": 2850
         },
         {
           "piezas": "15-24",
@@ -2536,15 +2536,15 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1170,
+      "precio": 1290,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1170
+          "precio_por_pieza": 1290
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1170
+          "precio_por_pieza": 1290
         },
         {
           "piezas": "15-24",
@@ -2593,15 +2593,15 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "80 ml",
-      "precio": 1530,
+      "precio": 1650,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1530
+          "precio_por_pieza": 1650
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1530
+          "precio_por_pieza": 1650
         },
         {
           "piezas": "15-24",
