@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-898VVY3YKH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-898VVY3YKH');
+</script>
+<script src="../js/analitica.js?v=1" defer></script>
 <title>Decants de perfume originales | Essence &amp; Co</title>
 <meta name="description" content="Perfumes 100% originales en tamaño pequeño: decants de 5 ml y 10 ml. Pide por WhatsApp en San Francisco del Rincón, Purísima y León, o con envío a todo México.">
 <meta name="theme-color" content="#0C0C0C">
@@ -431,6 +440,21 @@ button.boton{font-family:inherit;cursor:pointer}
 @keyframes aviso-entra{from{opacity:0;transform:translateY(18px) scale(.97)}}
 @keyframes aviso-velo{from{opacity:0}}
 html:has(.aviso-tarjeta[open]){overflow:hidden}
+
+/* ---------- aviso de cookies (../js/analitica.js): barra abajo; los botones flotantes se recorren ---------- */
+.aviso-cookies{
+  position:fixed;left:0;right:0;bottom:0;z-index:65;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;
+  padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));background:var(--carbon);border-top:1px solid var(--linea-fuerte);
+  color:var(--blanco);font:400 .85rem/1.45 var(--sans);text-align:center;
+}
+.aviso-cookies p{margin:0}
+.aviso-cookies button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--lima);color:var(--tinta);font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.con-aviso-cookies .wa-flotante{bottom:calc(max(18px,env(safe-area-inset-bottom)) + var(--alto-aviso-cookies,0px))}
+.con-aviso-cookies .cc-c-boton{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + var(--alto-aviso-cookies,0px))}
+.con-aviso-cookies .carrito-quitados{bottom:calc(90px + var(--alto-aviso-cookies,0px))}
+@media (min-width:1260px){
+  .con-aviso-cookies .wa-flotante,.con-aviso-cookies .cc-c-boton{bottom:calc(24px + var(--alto-aviso-cookies,0px))}
+}
 </style>
 </head>
 <body>
@@ -715,6 +739,8 @@ const AJUSTES = {
   const esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   const precio = function (n) { return "$" + Number(n).toLocaleString("es-MX"); };
   const wa = function (msg) { return "https://wa.me/" + AJUSTES.whatsapp + "?text=" + encodeURIComponent(msg); };
+  // Google Analytics: si no cargó (bloqueador, sin internet), no pasa nada
+  function medir(evento, datos) { try { if (window.gtag) gtag("event", evento, datos || {}); } catch (e) {} }
   /* --- descuento por escanear la tarjeta: el QR abre la página con ?tarjeta=1 ---
      Queda activo 7 días en ese celular, con el código TARJETA10-DDMM (día y mes en que vence).
      Se guarda la fecha del primer escaneo y nunca se reinicia, aunque vuelva a escanear.
@@ -732,11 +758,22 @@ const AJUSTES = {
       venceDescuento = Date.now() + DESCUENTO.dias * 864e5;
       try { localStorage.setItem(DESCUENTO.clave, String(venceDescuento)); } catch (e) {}
       mostrarAviso = true;
+      const fin = new Date(venceDescuento);
+      medir("escaneo_tarjeta", { codigo: DESCUENTO.prefijo + "-" + String(fin.getDate()).padStart(2, "0") + String(fin.getMonth() + 1).padStart(2, "0") });
     }
-    // Se quita de la dirección para que, si comparten el link, no se comparta el descuento
+    // Se quita de la dirección para que, si comparten el link, no se comparta el descuento.
+    // Antes se deja que Google Analytics registre la visita con ?tarjeta=1 (lee la dirección al enviar);
+    // si Google no carga (bloqueador, sin internet), se quita igual a los 3 segundos.
     parametros.delete("tarjeta");
     const resto = parametros.toString();
-    try { history.replaceState(null, "", location.pathname + (resto ? "?" + resto : "") + location.hash); } catch (e) {}
+    let quitado = false;
+    const quitarParametro = function () {
+      if (quitado) return;
+      quitado = true;
+      try { history.replaceState(null, "", location.pathname + (resto ? "?" + resto : "") + location.hash); } catch (e) {}
+    };
+    setTimeout(quitarParametro, 3000);
+    try { if (window.gtag) gtag("get", "G-898VVY3YKH", "client_id", function () { setTimeout(quitarParametro, 300); }); } catch (e) { quitarParametro(); }
   }
   const conDescuento = function () { return venceDescuento !== null && venceDescuento > Date.now(); };
   const dosCifras = function (n) { return String(n).padStart(2, "0"); };
@@ -929,6 +966,11 @@ const AJUSTES = {
 
     boton.addEventListener("click", abrir);
     panel.addEventListener("click", function (e) {
+      if (e.target.closest(".cc-c-enviar")) {
+        const c = cuentas();
+        medir("pedido_whatsapp", { pagina: "decants", total: c.total, piezas: piezas(), con_codigo: c.descuento > 0 });
+        return;
+      }
       if (e.target === panel || e.target.closest(".cc-cerrar")) { panel.close(); return; }
       const b = e.target.closest("button");
       if (!b) return;
@@ -952,15 +994,20 @@ const AJUSTES = {
       if (!ok) { pintarPanel(); const campo = panel.querySelector("#cc-c-campo"); campo.focus(); campo.select(); codigoManual = ""; guardar(); return; }
       cambio("[data-quitar-codigo]");
       aviso.textContent = "Código aplicado: −$10.";
+      medir("codigo_aplicado", { origen: "manual" });
     });
     addEventListener("storage", function (e) { if (e.key === CLAVE) location.reload(); });
 
     return {
       agregar: function (id, ml) {
         const k = id + "|" + (ml === 10 ? 10 : 5);
+        const vacio = piezas() === 0;
         items[k] = Math.min((items[k] || 0) + 1, 99);
         cambio();
         const p = porId(id);
+        if (p) medir("add_to_cart", { item_id: p.id, item_name: p.nombre + " " + ml + " ml", price: ml === 10 ? p.precio10 : p.precio5, pagina: "decants" });
+        // El código de la tarjeta se aplica solo en cuanto el carrito tiene su primer decant
+        if (vacio && conDescuento()) medir("codigo_aplicado", { origen: "qr" });
         aviso.textContent = (p ? p.nombre : "Decant") + " " + ml + " ml agregado. Llevas " + piezas() + (piezas() === 1 ? " decant." : " decants.");
         boton.classList.remove("cc-c-salta"); void boton.offsetWidth; boton.classList.add("cc-c-salta");
       },

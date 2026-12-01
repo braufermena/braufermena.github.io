@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-898VVY3YKH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-898VVY3YKH');
+</script>
+<script src="js/analitica.js?v=1" defer></script>
 <title>Essence &amp; Co · Perfumes originales en San Francisco del Rincón y León</title>
 <meta name="description" content="Perfumes originales de diseñador y árabes, a menudeo, mayoreo para revendedores y decants. Pedidos por WhatsApp y envíos a todo México.">
 <meta name="theme-color" content="#0C0C0C">
@@ -300,6 +309,13 @@
     .nivel, .bloque, .pasos li { padding: 1.3rem 1.2rem 1.5rem; }
     .preguntas details p { padding-right: 0; }
   }
+
+  /* Aviso de cookies (js/analitica.js): barra abajo; el carrito se recorre hacia arriba mientras se ve */
+  .aviso-cookies { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.2rem;
+    padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: var(--fondo-2); border-top: 1px solid var(--linea); color: var(--texto); font-size: 13.5px; text-align: center; }
+  .aviso-cookies p { margin: 0; }
+  .aviso-cookies button { min-height: 44px; padding: 0 1.3rem; border: 0; border-radius: 999px; background: var(--lima); color: var(--fondo); font: inherit; font-weight: 700; cursor: pointer; }
+  .con-aviso-cookies .cc-c-boton { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--alto-aviso-cookies, 0px)); }
 </style>
 </head>
 <body>
@@ -589,7 +605,7 @@
 
 <script src="catalogo/productos.js?v=precios-2026-11-30"></script>
 <script src="catalogo/stock.js?v=vivo-1"></script>
-<script src="catalogo/catalogo.js?v=sobre-pedido-1"></script>
+<script src="catalogo/catalogo.js?v=analitica-1"></script>
 <script>
   /* ====== EDITA AQUÍ ====== */
   const WHATSAPP = "524761102899";

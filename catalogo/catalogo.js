@@ -21,6 +21,8 @@
   function sinAcentos(s) { return String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function waLink(num, texto) { return "https://wa.me/" + num + "?text=" + encodeURIComponent(texto); }
+  // Google Analytics: si no cargó (bloqueador, sin internet), no pasa nada
+  function medir(evento, datos) { try { if (window.gtag) window.gtag("event", evento, datos || {}); } catch (e) {} }
 
   /* ---------- stock en vivo (catalogo/stock.js). Sin datos, todo funciona como antes ---------- */
   var STOCK = null; // { id: fila } cuando hay datos de Mi stock
@@ -198,6 +200,7 @@
       if (!p || agotado(p)) return;
       items[id] = (items[id] || 0) + 1;
       cambio();
+      medir("add_to_cart", { item_id: p.id, item_name: p.nombre_completo, price: p.precio, pagina: "principal" });
       aviso.textContent = p.nombre + " agregado al carrito. Llevas " + piezas() + (piezas() === 1 ? " pieza." : " piezas.");
       boton.classList.remove("cc-c-salta"); void boton.offsetWidth; boton.classList.add("cc-c-salta");
     }
@@ -209,6 +212,7 @@
 
     boton.addEventListener("click", abrirPanel);
     panel.addEventListener("click", function (e) {
+      if (e.target.closest(".cc-c-enviar")) { medir("pedido_whatsapp", { pagina: "principal", total: total(), piezas: piezas(), con_codigo: false }); return; }
       if (e.target === panel || e.target.closest(".cc-cerrar")) { panel.close(); return; }
       var b = e.target.closest("button");
       if (!b) return;
@@ -389,7 +393,11 @@
       var a = carrito && e.target.closest("[data-agregar]");
       if (a) { carrito.agregar(a.getAttribute("data-agregar")); confirmar(a, "Agregado ✓"); return; }
       var b = e.target.closest("[data-id]");
-      if (b) abrir(b.getAttribute("data-id"));
+      if (b) {
+        var id = b.getAttribute("data-id");
+        abrir(id);
+        medir("ver_detalles", { item_id: id, entrega: inmediata(porId(id) || {}) ? "inmediata" : "sobre_pedido" });
+      }
     });
     raiz.querySelector(".cc-chips").addEventListener("click", function (e) {
       var b = e.target.closest(".cc-chip"); if (!b) return;

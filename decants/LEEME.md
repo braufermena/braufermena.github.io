@@ -139,6 +139,6 @@ Ya vienen hechas en `img/og-tarjeta.jpg` (1200 × 630) e `img/favicon-*.png`. Si
 
 ## 6. Ajustes técnicos
 
-- Sin cookies ni rastreadores. Si quieres contar visitas, GoatCounter o Plausible se agregan con una sola línea en `index.html`.
+- Visitas con Google Analytics (ID `G-898VVY3YKH`): la etiqueta está en el `<head>` y los eventos y el aviso de cookies en `../js/analitica.js`. Si el visitante bloquea Google, la página funciona igual. Al escanear la tarjeta, `?tarjeta=1` se quita de la dirección justo después de que Google registra la visita (o a los 3 segundos si Google no carga).
 - Las fuentes (Anton, Sacramento, Montserrat) se cargan de Google Fonts con `display=swap`.
 - La animación respeta la opción “reducir movimiento” del celular.
