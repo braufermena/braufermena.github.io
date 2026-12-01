@@ -2708,15 +2708,15 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 455,
+      "precio": 495,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 455
+          "precio_por_pieza": 495
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 455
+          "precio_por_pieza": 495
         },
         {
           "piezas": "15-24",
