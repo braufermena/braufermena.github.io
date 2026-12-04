@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del sorteo · Essence &amp; Co</title>
+<meta name="theme-color" content="#0C0C0C">
+<link rel="icon" href="../../decants/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fondo: #0C0C0C; --fondo-2: #151515; --fondo-3: #1D1D1D; --linea: #2A2A2A;
+    --texto: #F3F3EF; --texto-2: #A6A6A1; --lima: #D9F26B; --ciruela: #6B4A6E; --ciruela-2: #7D5781;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--f); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: var(--lima); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--lima); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; margin: 0; }
+  [hidden] { display: none !important; }
+  .envoltura { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2rem); }
+  .barra { position: sticky; top: 0; z-index: 20; background: rgba(12,12,12,.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+  .barra .envoltura { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.8rem; }
+  .barra h1 { font-size: 17px; }
+  .barra small { color: var(--texto-2); font-size: 13px; }
+
+  .boton { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 999px; border: 1.5px solid var(--linea); background: var(--fondo-2); color: var(--texto); font: 600 14px var(--f); cursor: pointer; text-decoration: none; }
+  .boton:hover { border-color: var(--texto-2); }
+  .boton--lima { background: var(--lima); border-color: var(--lima); color: var(--fondo); }
+  .boton--lima:hover { border-color: var(--lima); filter: brightness(1.05); }
+  .boton--ciruela { background: var(--ciruela); border-color: var(--ciruela); color: #fff; }
+  .boton[disabled] { opacity: .45; cursor: not-allowed; }
+  .chico { min-height: 2.3rem; padding: 0 .8rem; font-size: 13px; }
+
+  input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], input[type="datetime-local"], input[type="search"], textarea, select {
+    width: 100%; min-height: 2.8rem; padding: .55rem .9rem; border-radius: 12px; border: 1.5px solid var(--linea); background: var(--fondo); color: var(--texto); font: 500 15px var(--f); color-scheme: dark; }
+  textarea { min-height: 18rem; line-height: 1.5; resize: vertical; }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--lima); }
+  label { display: grid; gap: .3rem; font-weight: 600; font-size: 14px; }
+  label small { font-weight: 400; color: var(--texto-2); }
+  .aviso { padding: .8rem 1rem; border-radius: 12px; border: 1px dashed var(--linea); color: var(--texto-2); font-size: 14px; }
+  .aviso b { color: var(--texto); }
+  .ok { color: var(--lima); }
+
+  /* Inicio de sesión */
+  .entrar { max-width: 24rem; margin: 12vh auto 0; display: grid; gap: 1rem; background: var(--fondo-2); border: 1px solid var(--linea); border-radius: 22px; padding: 1.6rem; }
+  .entrar p { margin: 0; color: var(--texto-2); font-size: 14px; }
+
+  /* Pestañas */
+  .pestanas { display: flex; gap: .4rem; overflow-x: auto; padding: 1rem 0; }
+  .pestanas button { flex: none; min-height: 2.6rem; padding: 0 1rem; border-radius: 999px; border: 1.5px solid var(--linea); background: transparent; color: var(--texto); font: 600 14px var(--f); cursor: pointer; }
+  .pestanas button[aria-selected="true"] { background: var(--lima); border-color: var(--lima); color: var(--fondo); }
+  .panel { padding-bottom: 4rem; }
+
+  /* Participantes */
+  .herramientas { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-bottom: 1rem; }
+  .herramientas input { flex: 1 1 16rem; }
+  .contador { font-size: 14px; color: var(--texto-2); }
+  .contador b { color: var(--lima); font-size: 18px; font-family: var(--display); }
+  .lista { display: grid; gap: .6rem; }
+  .fila { display: grid; grid-template-columns: 4rem minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: .4rem 1rem; align-items: center; padding: .8rem 1rem; border-radius: 16px; background: var(--fondo-2); border: 1px solid var(--linea); }
+  .fila.valida { border-color: rgba(217,242,107,.45); }
+  .fila.descalificada { opacity: .55; }
+  .fila .num { font: 800 1.3rem var(--display); color: var(--lima); }
+  .fila .quien b { display: block; overflow-wrap: anywhere; }
+  .fila .quien span, .fila .contacto span { display: block; font-size: 13px; color: var(--texto-2); overflow-wrap: anywhere; }
+  .fila .contacto a { display: block; overflow-wrap: anywhere; }
+  .marcas { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: flex-end; }
+  .marcas button { min-height: 2.3rem; padding: 0 .75rem; border-radius: 999px; border: 1.5px solid var(--linea); background: transparent; color: var(--texto-2); font: 600 12.5px var(--f); cursor: pointer; }
+  .marcas button[aria-pressed="true"] { background: var(--lima); border-color: var(--lima); color: var(--fondo); }
+  .marcas button.desc[aria-pressed="true"] { background: #F3F3EF; border-color: #F3F3EF; color: var(--fondo); }
+  .marcas button.info { border-style: dashed; }
+  .marcas button[aria-pressed="true"].info { border-style: solid; }
+  @media (max-width: 860px) {
+    .fila { grid-template-columns: 3rem minmax(0, 1fr); }
+    .fila .contacto, .fila .interes, .fila .marcas { grid-column: 2; }
+    .marcas { justify-content: flex-start; }
+  }
+
+  /* Meta y datos */
+  .formulario { display: grid; gap: 1rem; max-width: 46rem; }
+  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .9rem; }
+  .grupo { border: 1px solid var(--linea); border-radius: 18px; padding: 1rem; display: grid; gap: .8rem; }
+  .grupo h3 { font-size: 1.05rem; }
+  .interruptor { display: flex; align-items: center; gap: .6rem; font-weight: 600; }
+  .interruptor input { width: 1.3rem; height: 1.3rem; accent-color: var(--lima); }
+
+  /* Sortear */
+  .rondas { display: grid; gap: 1.2rem; }
+  .ronda { border: 1px solid var(--linea); border-radius: 22px; padding: 1.2rem; background: var(--fondo-2); display: grid; gap: 1rem; }
+  .ronda-cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; }
+  .ronda-cabeza h3 { font-size: 1.4rem; }
+  .ronda-cabeza p { margin: .2rem 0 0; color: var(--texto-2); font-size: 14px; }
+  .ganadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .8rem; }
+  .ganador { border-radius: 16px; background: var(--fondo); border: 1px solid var(--linea); padding: 1rem; display: grid; gap: .6rem; }
+  .ganador .bola { font: 800 clamp(2.4rem, 8vw, 3.2rem)/1 var(--display); color: var(--lima); font-variant-numeric: tabular-nums; }
+  .ganador .bola.girando { color: var(--texto-2); }
+  .ganador .datos b { display: block; font-size: 16px; }
+  .ganador .datos span { color: var(--texto-2); font-size: 14px; }
+  .ganador .botones { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .publicar { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+  .estado { font-size: 14px; color: var(--texto-2); min-height: 1.4em; }
+</style>
+</head>
+<body>
+  <header class="barra">
+    <div class="envoltura">
+      <div><h1>Panel del sorteo</h1><small id="quien"></small></div>
+      <button class="boton chico" id="salir" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="envoltura">
+    <!-- Inicio de sesión: la misma cuenta de Mi stock -->
+    <form class="entrar" id="entrar" hidden>
+      <h2>Entrar</h2>
+      <p>Usa tu correo y contraseña de Mi stock.</p>
+      <label>Correo <input type="email" name="correo" autocomplete="username" required></label>
+      <label>Contraseña <input type="password" name="clave" autocomplete="current-password" required></label>
+      <button class="boton boton--lima" type="submit">Entrar</button>
+      <p class="estado" id="estado-entrar" role="alert"></p>
+    </form>
+
+    <div id="app" hidden>
+      <div class="pestanas" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="participantes">Participantes</button>
+        <button role="tab" aria-selected="false" data-tab="meta">Meta y datos</button>
+        <button role="tab" aria-selected="false" data-tab="sortear">Sortear</button>
+      </div>
+
+      <!-- Participantes -->
+      <section class="panel" id="tab-participantes">
+        <div class="herramientas">
+          <input type="search" id="buscar" placeholder="Buscar por número, nombre, @instagram, @tiktok o WhatsApp" aria-label="Buscar participante">
+          <button class="boton chico" id="recargar">Actualizar</button>
+          <button class="boton chico" id="csv">Descargar CSV</button>
+        </div>
+        <p class="contador" id="contador"></p>
+        <p class="aviso"><b>Válido</b> = sigue en Instagram, comentó el video y no está descalificado. "Sigue en TikTok" es solo informativo.</p>
+        <div class="lista" id="lista"></div>
+      </section>
+
+      <!-- Meta y datos -->
+      <section class="panel" id="tab-meta" hidden>
+        <form class="formulario" id="form-config">
+          <div class="grupo">
+            <h3>Sorteo</h3>
+            <label>Nombre <input type="text" name="nombre" required></label>
+            <div class="rejilla">
+              <label>Inicio <input type="date" name="fecha_inicio" required></label>
+              <label>Fecha y hora del sorteo <small>hora del centro de México</small><input type="datetime-local" name="fecha_sorteo" required></label>
+            </div>
+            <label class="interruptor"><input type="checkbox" name="abierto"> Registro abierto</label>
+          </div>
+          <div class="grupo">
+            <h3>Instagram</h3>
+            <div class="rejilla">
+              <label>Seguidores hoy <input type="number" name="seguidores_ig_hoy" min="0" required></label>
+              <label>Meta <input type="number" name="meta_ig" min="1" required></label>
+              <label>Seguidores al empezar <input type="number" name="seguidores_ig_inicio" min="0" required></label>
+            </div>
+          </div>
+          <div class="grupo">
+            <h3>TikTok</h3>
+            <div class="rejilla">
+              <label>Seguidores hoy <input type="number" name="seguidores_tt_hoy" min="0" required></label>
+              <label>Meta <input type="number" name="meta_tt" min="1" required></label>
+              <label>Seguidores al empezar <input type="number" name="seguidores_tt_inicio" min="0" required></label>
+            </div>
+          </div>
+          <div class="grupo">
+            <h3>Bases</h3>
+            <label>Texto de las bases <small>Deja una línea en blanco entre párrafos. "- " hace viñetas y "1. " una lista numerada.</small><textarea name="bases"></textarea></label>
+          </div>
+          <div class="publicar">
+            <button class="boton boton--lima" type="submit">Guardar cambios</button>
+            <span class="estado" id="estado-config" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Sortear -->
+      <section class="panel" id="tab-sortear" hidden>
+        <p class="aviso" id="resumen-sorteo"></p>
+        <div class="rondas" id="rondas"></div>
+        <div class="publicar" style="margin-top:1.2rem">
+          <button class="boton boton--lima" id="publicar">Publicar ganadores</button>
+          <span class="estado" id="estado-publicar" role="status"></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+<script src="../comun.js?v=2"></script>
+<script>
+(function () {
+  "use strict";
+  const S = window.SORTEO;
+  const $ = id => document.getElementById(id);
+  const CLAVE_SESION = "ec_sorteo_sesion";
+  const CLAVE_BORRADOR = "ec_sorteo_borrador";
+  let sesion = null, participantes = [], config = null;
+
+  /* ---------- sesión (la misma cuenta de Supabase de Mi stock) ---------- */
+  function guardarSesion(s) { sesion = s; try { s ? sessionStorage.setItem(CLAVE_SESION, JSON.stringify(s)) : sessionStorage.removeItem(CLAVE_SESION); } catch (e) {} }
+  async function auth(tipo, cuerpo) {
+    return S.api("/auth/v1/token?grant_type=" + tipo, { method: "POST", body: cuerpo });
+  }
+  async function renovar() {
+    if (!sesion || !sesion.refresh_token) throw new Error("sin sesión");
+    guardarSesion(await auth("refresh_token", { refresh_token: sesion.refresh_token }));
+  }
+  // Petición con la sesión; si el permiso venció, se renueva una vez y se repite
+  async function api(ruta, o) {
+    o = Object.assign({}, o || {});
+    if (sesion && sesion.expires_at && sesion.expires_at * 1000 < Date.now() + 60e3) { try { await renovar(); } catch (e) {} }
+    try { return await S.api(ruta, Object.assign(o, { token: sesion && sesion.access_token })); }
+    catch (e) {
+      if (e.status === 401 || /jwt/i.test(e.message)) { await renovar(); return S.api(ruta, Object.assign(o, { token: sesion.access_token })); }
+      throw e;
+    }
+  }
+
+  async function arrancar() {
+    try {
+      const esEquipo = await api("/rest/v1/rpc/es_equipo", { method: "POST", body: {} });
+      if (esEquipo !== true) {
+        guardarSesion(null);
+        mostrarEntrar("Esta cuenta no es del equipo de Mi stock. Entra con la cuenta de Braulio o de Santiago.");
+        return;
+      }
+    } catch (e) {
+      guardarSesion(null);
+      mostrarEntrar(/es_equipo|schema cache|not find/i.test(e.message)
+        ? "Falta correr supabase/sorteo.sql en Supabase."
+        : "Tu sesión terminó. Vuelve a entrar.");
+      return;
+    }
+    $("entrar").hidden = true; $("app").hidden = false; $("salir").hidden = false;
+    $("quien").textContent = sesion.user && sesion.user.email ? sesion.user.email : "";
+    await Promise.all([cargarParticipantes(), cargarConfig()]);
+    pintarSorteo();
+  }
+  function mostrarEntrar(mensaje) {
+    $("app").hidden = true; $("salir").hidden = true; $("entrar").hidden = false; $("quien").textContent = "";
+    $("estado-entrar").textContent = mensaje || "";
+  }
+  $("entrar").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target.elements, b = e.target.querySelector("button");
+    b.disabled = true; $("estado-entrar").textContent = "Entrando…";
+    try {
+      guardarSesion(await auth("password", { email: f.correo.value.trim(), password: f.clave.value }));
+      f.clave.value = "";
+      await arrancar();
+    } catch (err) {
+      $("estado-entrar").textContent = /invalid/i.test(err.message) ? "Correo o contraseña incorrectos." : "No se pudo entrar: " + err.message;
+    } finally { b.disabled = false; }
+  });
+  $("salir").addEventListener("click", async () => {
+    try { await S.api("/auth/v1/logout", { method: "POST", token: sesion.access_token, body: {} }); } catch (e) {}
+    guardarSesion(null); mostrarEntrar("Sesión cerrada.");
+  });
+
+  /* ---------- pestañas ---------- */
+  document.querySelector(".pestanas").addEventListener("click", e => {
+    const b = e.target.closest("[data-tab]"); if (!b) return;
+    document.querySelectorAll(".pestanas [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+    ["participantes", "meta", "sortear"].forEach(t => { $("tab-" + t).hidden = t !== b.dataset.tab; });
+    if (b.dataset.tab === "sortear") pintarSorteo();
+  });
+
+  /* ---------- participantes ---------- */
+  const valido = p => p.sigue && p.comento && !p.descalificado;
+  async function cargarParticipantes() {
+    participantes = await api("/rest/v1/sorteo_participantes?select=*&order=num.asc");
+    pintarLista();
+  }
+  function pintarLista() {
+    const q = $("buscar").value.trim().toLowerCase().replace(/^[@#]/, "");
+    const digitos = q.replace(/\D/g, "");
+    const lista = participantes.filter(p => !q ||
+      String(p.num) === q || p.nombre.toLowerCase().includes(q) || p.instagram.includes(q) ||
+      (p.tiktok || "").includes(q) || (digitos.length >= 3 && p.whatsapp.includes(digitos)));
+    const validos = participantes.filter(valido).length;
+    $("contador").innerHTML = "<b>" + validos + "</b> válidos / " + participantes.length + " registrados" + (q ? " · mostrando " + lista.length : "");
+    const marca = (p, campo, texto, clase) => `<button type="button" class="${clase || ""}" data-num="${p.num}" data-campo="${campo}" aria-pressed="${!!p[campo]}">${texto}</button>`;
+    $("lista").innerHTML = lista.length ? lista.map(p => `
+      <div class="fila${valido(p) ? " valida" : ""}${p.descalificado ? " descalificada" : ""}">
+        <span class="num">#${p.num}</span>
+        <div class="quien"><b>${S.esc(p.nombre)}</b><span>${S.esc(p.interes)}${p.acepta_promos ? " · acepta promos" : ""} · ${new Date(p.created_at).toLocaleDateString("es-MX", { day: "numeric", month: "short" })}</span></div>
+        <div class="contacto">
+          <a href="https://instagram.com/${encodeURIComponent(p.instagram)}" target="_blank" rel="noopener">@${S.esc(p.instagram)}</a>
+          ${p.tiktok ? `<a href="https://www.tiktok.com/@${encodeURIComponent(p.tiktok)}" target="_blank" rel="noopener">TikTok @${S.esc(p.tiktok)}</a>` : "<span>Sin TikTok</span>"}
+        </div>
+        <div class="interes"><a href="https://wa.me/52${S.esc(p.whatsapp)}" target="_blank" rel="noopener">${S.esc(p.whatsapp.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3"))}</a></div>
+        <div class="marcas">
+          ${marca(p, "sigue", "Sigue")}${marca(p, "comento", "Comentó")}${marca(p, "sigue_tt", "Sigue en TikTok", "info")}${marca(p, "descalificado", "Descalificar", "desc")}
+        </div>
+      </div>`).join("") : '<p class="aviso">' + (participantes.length ? "Nadie coincide con la búsqueda." : "Todavía no hay participantes.") + "</p>";
+  }
+  $("buscar").addEventListener("input", pintarLista);
+  $("recargar").addEventListener("click", () => cargarParticipantes().catch(e => alert("No se pudo actualizar: " + e.message)));
+  $("lista").addEventListener("click", async e => {
+    const b = e.target.closest("[data-campo]"); if (!b) return;
+    const p = participantes.find(x => x.num === Number(b.dataset.num)); if (!p) return;
+    const campo = b.dataset.campo, nuevo = !p[campo];
+    if (campo === "descalificado" && nuevo && !confirm("¿Descalificar al #" + p.num + " (@" + p.instagram + ")?")) return;
+    p[campo] = nuevo; pintarLista();
+    try { await api("/rest/v1/sorteo_participantes?num=eq." + p.num, { method: "PATCH", body: { [campo]: nuevo }, headers: { Prefer: "return=minimal" } }); }
+    catch (err) { p[campo] = !nuevo; pintarLista(); alert("No se guardó el cambio: " + err.message); }
+  });
+  $("csv").addEventListener("click", () => {
+    const cols = ["num", "nombre", "instagram", "tiktok", "whatsapp", "interes", "acepta_promos", "sigue", "comento", "sigue_tt", "descalificado", "nota", "created_at"];
+    const celda = v => { const t = v == null ? "" : String(v); return /[",\n;]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    const csv = "﻿" + [cols.join(",")].concat(participantes.map(p => cols.map(c => celda(p[c])).join(","))).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "participantes-sorteo-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  /* ---------- meta y datos ---------- */
+  // México centro no cambia de horario desde 2022: UTC-6 todo el año
+  const aLocalMx = iso => new Date(new Date(iso).getTime() - 6 * 36e5).toISOString().slice(0, 16);
+  const desdeLocalMx = v => v + ":00-06:00";
+  async function cargarConfig() {
+    const filas = await api("/rest/v1/sorteo_config?select=*&limit=1");
+    config = filas[0] || null;
+    if (!config) { $("estado-config").textContent = "No hay configuración: corre supabase/sorteo.sql."; return; }
+    const f = $("form-config").elements;
+    ["nombre", "fecha_inicio", "meta_ig", "seguidores_ig_inicio", "seguidores_ig_hoy", "meta_tt", "seguidores_tt_inicio", "seguidores_tt_hoy", "bases"].forEach(k => { f[k].value = config[k]; });
+    f.fecha_sorteo.value = aLocalMx(config.fecha_sorteo);
+    f.abierto.checked = !!config.abierto;
+  }
+  $("form-config").addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = e.target.elements, num = k => Math.max(0, parseInt(f[k].value, 10) || 0);
+    const cambios = {
+      nombre: f.nombre.value.trim(), fecha_inicio: f.fecha_inicio.value, fecha_sorteo: desdeLocalMx(f.fecha_sorteo.value),
+      meta_ig: num("meta_ig"), seguidores_ig_inicio: num("seguidores_ig_inicio"), seguidores_ig_hoy: num("seguidores_ig_hoy"),
+      meta_tt: num("meta_tt"), seguidores_tt_inicio: num("seguidores_tt_inicio"), seguidores_tt_hoy: num("seguidores_tt_hoy"),
+      abierto: f.abierto.checked, bases: f.bases.value
+    };
+    $("estado-config").textContent = "Guardando…";
+    try {
+      const r = await api("/rest/v1/sorteo_config?id=eq.true", { method: "PATCH", body: cambios, headers: { Prefer: "return=representation" } });
+      if (!r || !r.length) throw new Error("no se guardó (¿la cuenta es del equipo?)");
+      config = r[0];
+      $("estado-config").innerHTML = '<span class="ok">Guardado.</span> Ya se ve en la página.';
+      pintarSorteo();
+    } catch (err) { $("estado-config").textContent = "No se guardó: " + err.message; }
+  });
+
+  /* ---------- sortear ---------- */
+  // Borrador de ganadores en este navegador: { "1": [{num, premio}|null, …], "2": […], descartados: [num…] }
+  function leerBorrador() {
+    let b = null;
+    try { b = JSON.parse(localStorage.getItem(CLAVE_BORRADOR) || "null"); } catch (e) {}
+    if (!b) {
+      b = { 1: [null, null], 2: [null, null], descartados: [] };
+      (config && Array.isArray(config.ganadores) ? config.ganadores : []).forEach(g => {
+        const r = String(g.ronda), i = b[r] && b[r][0] ? 1 : 0;
+        if (b[r]) b[r][i] = { num: g.num, premio: g.premio };
+      });
+    }
+    return b;
+  }
+  let borrador = null;
+  const guardarBorrador = () => { try { localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(borrador)); } catch (e) {} };
+  const porNum = n => participantes.find(p => p.num === n);
+  const yaGanaron = () => [1, 2].flatMap(r => borrador[r].filter(Boolean).map(g => g.num));
+  // Número al azar sin sesgo con crypto.getRandomValues
+  function azar(max) {
+    const lim = Math.floor(0x100000000 / max) * max, u = new Uint32Array(1);
+    do { crypto.getRandomValues(u); } while (u[0] >= lim);
+    return u[0] % max;
+  }
+  function candidatos() {
+    const fuera = new Set(yaGanaron().concat(borrador.descartados));
+    return participantes.filter(p => valido(p) && !fuera.has(p.num));
+  }
+  const sinMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animar(el, final) {
+    return new Promise(listo => {
+      if (sinMovimiento) { listo(); return; }
+      const nums = participantes.filter(valido).map(p => p.num), fin = Date.now() + 1600;
+      el.classList.add("girando");
+      (function paso() {
+        el.textContent = "#" + (nums.length ? nums[azar(nums.length)] : "?");
+        if (Date.now() < fin) setTimeout(paso, 70); else { el.classList.remove("girando"); el.textContent = "#" + final; listo(); }
+      })();
+    });
+  }
+  async function sortear(ronda, lugar) {
+    const lista = candidatos();
+    if (!lista.length) { alert("No quedan participantes válidos para sortear."); return; }
+    const elegido = lista[azar(lista.length)];
+    const anterior = borrador[ronda][lugar];
+    if (anterior) borrador.descartados.push(anterior.num);
+    borrador[ronda][lugar] = { num: elegido.num, premio: "" };
+    guardarBorrador();
+    pintarSorteo(ronda + "-" + lugar);
+    const bola = document.querySelector(`[data-bola="${ronda}-${lugar}"]`);
+    if (bola) await animar(bola, elegido.num);
+    pintarSorteo();
+  }
+  function pintarSorteo(girando) {
+    if (!config) { $("rondas").innerHTML = '<p class="aviso">Carga la configuración primero.</p>'; return; }
+    if (!borrador) borrador = leerBorrador();
+    const validos = participantes.filter(valido).length;
+    const metas = S.metasCumplidas(config);
+    $("resumen-sorteo").innerHTML = `<b>${validos}</b> participantes válidos. Ronda 2: ${metas ? '<span class="ok">metas cumplidas ✓</span>' : `bloqueada (Instagram ${config.seguidores_ig_hoy}/${config.meta_ig} · TikTok ${config.seguidores_tt_hoy}/${config.meta_tt})`}.`;
+    $("rondas").innerHTML = [1, 2].map(r => {
+      const activa = r === 1 || metas, premios = S.PREMIOS[r];
+      const vacia = !borrador[r][0] && !borrador[r][1];
+      return `
+      <div class="ronda">
+        <div class="ronda-cabeza">
+          <div><h3>Ronda ${r}</h3><p>${premios.map(p => S.esc(p.nombre)).join(" y ")}. El primer ganador elige; el segundo se lleva el otro.</p></div>
+          ${vacia ? `<button class="boton boton--lima" data-sortear-ronda="${r}" ${activa ? "" : "disabled"}>Sortear 2 ganadores</button>` : ""}
+        </div>
+        ${!activa ? '<p class="aviso">Se activa cuando se cumplan las dos metas de seguidores (pestaña Meta y datos).</p>' : ""}
+        ${vacia ? "" : `<div class="ganadores">${[0, 1].map(i => {
+          const g = borrador[r][i], p = g && porNum(g.num), clave = r + "-" + i;
+          if (!g) return `<div class="ganador"><div class="bola">—</div><button class="boton chico" data-otra="${clave}" ${activa ? "" : "disabled"}>Sortear este lugar</button></div>`;
+          return `<div class="ganador">
+            <span class="datos"><span>${i === 0 ? "Primer ganador (elige premio)" : "Segundo ganador"}</span></span>
+            <div class="bola" data-bola="${clave}">${girando === clave ? "#…" : "#" + g.num}</div>
+            <div class="datos">${p ? `<b>@${S.esc(p.instagram)}</b><span>${S.esc(p.nombre)}</span>` : "<span>Este número ya no está en la lista.</span>"}</div>
+            <label>Premio
+              <select data-premio="${clave}">
+                <option value="">Por confirmar</option>
+                ${premios.map(x => `<option ${g.premio === x.nombre ? "selected" : ""}>${S.esc(x.nombre)}</option>`).join("")}
+              </select>
+            </label>
+            <div class="botones">
+              <button class="boton chico" data-copiar="${clave}" ${p ? "" : "disabled"}>Copiar datos del ganador</button>
+              ${p ? `<a class="boton chico" href="https://wa.me/52${S.esc(p.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+              <button class="boton chico" data-otra="${clave}">Sortear otra vez</button>
+            </div>
+          </div>`;
+        }).join("")}</div>`}
+      </div>`;
+    }).join("");
+  }
+  $("rondas").addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b || b.disabled) return;
+    if (b.dataset.sortearRonda) {
+      const r = Number(b.dataset.sortearRonda);
+      if (r === 2 && !S.metasCumplidas(config)) return;
+      if (candidatos().length < 2) { alert("Se necesitan al menos 2 participantes válidos que no hayan ganado."); return; }
+      b.disabled = true;
+      await sortear(r, 0); await sortear(r, 1);
+    } else if (b.dataset.otra) {
+      const [r, i] = b.dataset.otra.split("-").map(Number), g = borrador[r][i];
+      if (g && !confirm("¿Sortear otra vez el lugar del #" + g.num + "? Ese número ya no podrá volver a salir.")) return;
+      await sortear(r, i);
+    } else if (b.dataset.copiar) {
+      const [r, i] = b.dataset.copiar.split("-").map(Number), p = porNum(borrador[r][i].num);
+      const texto = "Ganador #" + p.num + " · Ronda " + r + "\nNombre: " + p.nombre + "\nInstagram: @" + p.instagram + "\nWhatsApp: " + p.whatsapp;
+      try { await navigator.clipboard.writeText(texto); b.textContent = "Copiado ✓"; } catch (err) { prompt("Copia estos datos:", texto); }
+      setTimeout(() => { b.textContent = "Copiar datos del ganador"; }, 1500);
+    }
+  });
+  $("rondas").addEventListener("change", e => {
+    const s = e.target.closest("[data-premio]"); if (!s) return;
+    const [r, i] = s.dataset.premio.split("-").map(Number);
+    borrador[r][i].premio = s.value;
+    // El segundo ganador se lleva el otro premio de la ronda
+    const otro = borrador[r][1 - i], resto = S.PREMIOS[r].map(p => p.nombre).filter(n => n !== s.value);
+    if (otro && s.value && resto.length === 1) otro.premio = resto[0];
+    guardarBorrador(); pintarSorteo();
+  });
+  $("publicar").addEventListener("click", async () => {
+    const lista = [1, 2].flatMap(r => borrador[r].filter(Boolean).map(g => {
+      const p = porNum(g.num);
+      return { ronda: r, premio: g.premio || "Por confirmar", num: g.num, instagram: p ? p.instagram : "" };
+    }));
+    if (!lista.length) { $("estado-publicar").textContent = "Todavía no hay ganadores."; return; }
+    if (!confirm("Se publicarán " + lista.length + " ganadores en essenceyco.com/sorteo (solo número, @ y premio). ¿Continuar?")) return;
+    $("estado-publicar").textContent = "Publicando…";
+    try {
+      const r = await api("/rest/v1/sorteo_config?id=eq.true", { method: "PATCH", body: { ganadores: lista }, headers: { Prefer: "return=representation" } });
+      if (!r || !r.length) throw new Error("no se guardó");
+      config = r[0];
+      $("estado-publicar").innerHTML = '<span class="ok">Publicados.</span> Se ven en la página cuando el registro está cerrado.';
+    } catch (err) { $("estado-publicar").textContent = "No se publicaron: " + err.message; }
+  });
+
+  /* ---------- inicio ---------- */
+  try { sesion = JSON.parse(sessionStorage.getItem(CLAVE_SESION) || "null"); } catch (e) {}
+  if (sesion && sesion.access_token) arrancar(); else mostrarEntrar();
+})();
+</script>
+</body>
+</html>
