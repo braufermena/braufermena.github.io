@@ -68,7 +68,17 @@
   P.forEach(function (p) { p.familias.forEach(function (f) { if (familias.indexOf(f) < 0) familias.push(f); }); });
   familias.sort(function (a, b) { return a.localeCompare(b, "es"); });
 
-  function porId(id) { return P.filter(function (p) { return p.id === id; })[0]; }
+  // Kits para revendedores (catalogo/kits.js): entran al carrito como una sola línea, a precio fijo
+  var KITS = (window.KITS_ESSENCE || []).map(function (k) {
+    var conFoto = k.items.filter(function (i) { return i.img; })[0];
+    return {
+      id: k.id, nombre: k.nombre, marca: "Kit para revender", nombre_completo: k.nombre,
+      tamano: k.piezas + " perfumes", precio: k.precio, mayoreo: [], estado: "disponible",
+      img: conFoto ? conFoto.img : null, kit: k
+    };
+  });
+  function esKit(p) { return !!(p && p.kit); }
+  function porId(id) { return P.filter(function (p) { return p.id === id; })[0] || KITS.filter(function (k) { return k.id === id; })[0]; }
 
   /* ---------- carrito: se arma el pedido y se manda completo por WhatsApp ---------- */
   var ICONO_BOLSA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l-.8 9.2a1.5 1.5 0 0 1-1.5 1.3H6.8a1.5 1.5 0 0 1-1.5-1.3L4.5 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -102,19 +112,25 @@
     }
     function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch (e) {} }
     function ids() { return Object.keys(items).filter(function (id) { return porId(id); }); }
-    function piezas() { return ids().reduce(function (s, id) { return s + items[id]; }, 0); }
-    function total() { var n = piezas(); return ids().reduce(function (s, id) { return s + unitario(porId(id), n) * items[id]; }, 0); }
+    // Piezas: los kits cuentan sus perfumes. La escala de mayoreo de los perfumes sueltos se calcula
+    // solo con los sueltos, porque el kit ya trae su propio precio.
+    function piezas() { return ids().reduce(function (s, id) { var p = porId(id); return s + items[id] * (esKit(p) ? p.kit.piezas : 1); }, 0); }
+    function sueltas() { return ids().reduce(function (s, id) { return s + (esKit(porId(id)) ? 0 : items[id]); }, 0); }
+    function total() { var n = sueltas(); return ids().reduce(function (s, id) { return s + unitario(porId(id), n) * items[id]; }, 0); }
     // La escala la da el primer perfume que tenga tabla de mayoreo (todas usan los mismos rangos)
-    function escala() { var p = ids().map(porId).filter(function (x) { return x.mayoreo && x.mayoreo.length; })[0]; return p ? p.mayoreo : []; }
+    function escala() { var p = ids().map(porId).filter(function (x) { return !esKit(x) && x.mayoreo && x.mayoreo.length; })[0]; return p ? p.mayoreo : []; }
 
     function textoPedido() {
-      var n = piezas(), lineas = ["Hola Essence & Co, quiero hacer este pedido:", ""];
+      var n = sueltas(), lineas = ["Hola Essence & Co, quiero hacer este pedido:", ""];
       ids().forEach(function (id) {
         var p = porId(id);
         lineas.push("• " + items[id] + " × " + p.nombre_completo + " (" + p.tamano + ") · " + precio(unitario(p, n)) + " c/u" + (inmediata(p) ? " (entrega inmediata)" : sobrePedido(p) ? " (sobre pedido)" : preventa(p) ? " [preventa]" : ""));
+        if (esKit(p)) p.kit.items.forEach(function (i) {
+          lineas.push("    – " + i.nombre + " · " + i.marca + (i.cantidad > 1 ? " × " + i.cantidad : ""));
+        });
       });
       var fila = escala().filter(function (m) { return n >= minimo(m); }).pop();
-      lineas.push("", "Piezas: " + n, "Total estimado: " + precio(total()) + (fila && minimo(fila) > 1 ? " (precio de mayoreo, " + rangoTexto(fila) + ")" : ""), "", "¿Me confirman existencias y la entrega?");
+      lineas.push("", "Piezas: " + piezas(), "Total estimado: " + precio(total()) + (fila && minimo(fila) > 1 ? " (precio de mayoreo, " + rangoTexto(fila) + ")" : ""), "", "¿Me confirman existencias y la entrega?");
       return lineas.join("\n");
     }
 
@@ -141,15 +157,17 @@
     }
 
     function pintarPanel() {
-      var n = piezas(), lista = ids();
+      var n = sueltas(), lista = ids();
       var esc_ = escala();
       var fila = esc_.filter(function (m) { return n >= minimo(m); }).pop();
       var siguiente = esc_.filter(function (m) { return minimo(m) > n; })[0];
       var nivel = "";
-      if (n && fila && minimo(fila) > 1) nivel = "Precio de mayoreo aplicado: " + rangoTexto(fila) + ".";
+      var conKit = lista.some(function (id) { return esKit(porId(id)); });
+      var sueltasTxt = conKit ? " sueltas" : ""; // con kit, la escala cuenta solo los perfumes sueltos
+      if (n && fila && minimo(fila) > 1) nivel = "Precio de mayoreo aplicado: " + rangoTexto(fila) + (conKit ? " sueltas" : "") + ".";
       if (n && siguiente) {
         var faltan = minimo(siguiente) - n;
-        nivel += (nivel ? " " : "") + (faltan === 1 ? "Con 1 pieza más" : "Con " + faltan + " piezas más") + " baja el precio por pieza (puedes combinar perfumes).";
+        nivel += (nivel ? " " : "") + (faltan === 1 ? "Con 1 pieza" + (conKit ? " suelta" : "") + " más" : "Con " + faltan + " piezas" + sueltasTxt + " más") + " baja el precio por pieza (puedes combinar perfumes)." + (conKit ? " Los kits ya tienen su propio precio." : "");
       }
       panel.innerHTML =
         '<div class="cc-c">' +
@@ -163,7 +181,7 @@
                   '<div class="cc-c-info">' +
                     '<p class="cc-marca">' + esc(p.marca) + "</p>" +
                     '<p class="cc-c-nombre">' + esc(p.nombre) + "</p>" +
-                    '<p class="cc-meta">' + esc(p.tamano) + " · " + precio(u) + " c/u" + (sobrePedido(p) ? " · Sobre pedido · 3 a 7 días" : STOCK ? (inmediata(p) ? " · Entrega inmediata" : " · Sobre pedido") : preventa(p) ? " · Preventa" : "") + "</p>" +
+                    '<p class="cc-meta">' + esc(p.tamano) + " · " + precio(u) + " c/u" + (esKit(p) ? "" : sobrePedido(p) ? " · Sobre pedido · 3 a 7 días" : STOCK ? (inmediata(p) ? " · Entrega inmediata" : " · Sobre pedido") : preventa(p) ? " · Preventa" : "") + "</p>" +
                     '<div class="cc-c-cant">' +
                       '<button type="button" data-menos="' + id + '" aria-label="Quitar una pieza de ' + esc(p.nombre) + '">−</button>' +
                       '<span>' + items[id] + "</span>" +
@@ -179,7 +197,7 @@
               '<button type="button" class="cc-detalles cc-c-vaciar" data-vaciar>Vaciar carrito</button>' +
               // Total y botón de enviar: siempre visibles abajo del panel
               '<div class="cc-c-resumen">' +
-                '<p class="cc-c-fila cc-c-total"><span>Total · ' + (n === 1 ? "1 pieza" : n + " piezas") + "</span><b>" + precio(total()) + "</b></p>" +
+                '<p class="cc-c-fila cc-c-total"><span>Total · ' + (piezas() === 1 ? "1 pieza" : piezas() + " piezas") + "</span><b>" + precio(total()) + "</b></p>" +
                 '<a class="cc-pedir cc-pedir--grande cc-c-enviar" target="_blank" rel="noopener" href="' + waLink(num, textoPedido()) + '">Enviar pedido por WhatsApp</a>' +
               "</div>"
             : '<p class="cc-c-vacio">Tu carrito está vacío. Agrega perfumes desde el catálogo y aquí armas tu pedido.</p>') +
@@ -200,7 +218,8 @@
       if (!p || agotado(p)) return;
       items[id] = (items[id] || 0) + 1;
       cambio();
-      medir("add_to_cart", { item_id: p.id, item_name: p.nombre_completo, price: p.precio, pagina: "principal" });
+      if (esKit(p)) medir("add_to_cart", { item_id: p.id, item_name: p.nombre, price: p.precio, pagina: "principal", tipo: "kit" });
+      else medir("add_to_cart", { item_id: p.id, item_name: p.nombre_completo, price: p.precio, pagina: "principal" });
       aviso.textContent = p.nombre + " agregado al carrito. Llevas " + piezas() + (piezas() === 1 ? " pieza." : " piezas.");
       boton.classList.remove("cc-c-salta"); void boton.offsetWidth; boton.classList.add("cc-c-salta");
     }
@@ -450,6 +469,7 @@
 
   window.EssenceCatalogo = {
     productos: P,
+    kits: KITS,
     porId: porId,
     precio: precio,
     mensaje: mensaje,

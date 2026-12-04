@@ -175,6 +175,39 @@
   .card .boton { grid-column: 1 / -1; align-self: end; margin-top: 1.2rem; justify-content: space-between; min-height: 3.2rem; font-size: 14px; }
   .card .boton i { width: 2.3rem; height: 2.3rem; }
 
+  /* Kits para revendedores */
+  .kits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  .kit { display: flex; flex-direction: column; gap: 1.1rem; border-radius: 26px; background: var(--fondo-2); border: 1px solid var(--linea); padding: 1.4rem 1.4rem 1.2rem; transition: border-color .3s; }
+  .kit:hover { border-color: #3D3D3D; }
+  .kit--destacado { border-color: var(--lima); }
+  .kit--destacado:hover { border-color: var(--lima); }
+  .kit-etqs { display: flex; gap: .4rem; flex-wrap: wrap; }
+  .kit-etqs .etiqueta { background: var(--fondo-3); }
+  .kit-etqs .etiqueta--lima { background: var(--lima); color: var(--fondo); border-color: var(--lima); font-weight: 700; letter-spacing: .06em; }
+  .kit h3 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.1; margin: 0; }
+  .kit-sub { margin: .25rem 0 0; color: var(--texto-2); font-size: 14px; }
+  .kit-items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem .9rem; }
+  .kit-items li { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+  .kit-items .mini { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 12px; background: #C9C6C0; display: grid; place-items: center; overflow: hidden; }
+  .kit-items .mini img { width: 80%; height: 86%; object-fit: contain; mix-blend-mode: multiply; }
+  .kit-items .mini.vacia { display: none; }
+  .kit-items span { min-width: 0; display: grid; line-height: 1.25; }
+  .kit-items b { font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+  .kit-items small { color: var(--texto-2); font-size: 12.5px; }
+  .kit-items em { flex: none; margin-left: auto; font-style: normal; font-weight: 600; font-size: 13px; color: var(--lima); }
+  .kit-precio { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .2rem 1rem; padding: 1rem 1.1rem; border-radius: 18px; background: var(--fondo); border: 1px solid var(--linea); }
+  .kit-precio dt { color: var(--texto-2); font-size: 14px; }
+  .kit-precio dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+  .kit-precio .valor { color: var(--texto-2); text-decoration: line-through; }
+  .kit-precio .pagas { font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.3rem); line-height: 1.05; }
+  .kit-precio .ahorro { grid-column: 1 / -1; color: var(--lima); font-weight: 600; font-size: 14px; }
+  .kit-ganancia { margin: 0; font-weight: 600; }
+  .kit-ganancia b { color: var(--lima); }
+  .kit-bono { margin: -.5rem 0 0; color: var(--texto-2); font-size: 14px; }
+  .kit .boton { margin-top: auto; justify-content: space-between; min-height: 3.2rem; font-size: 14px; border: 0; cursor: pointer; text-align: left; }
+  .kit .boton i { width: 2.3rem; height: 2.3rem; }
+  .kits-nota { margin: 1rem 0 0; color: var(--texto-2); font-size: 13.5px; }
+
   /* catálogo compartido */
   .cc { --cc-texto: var(--texto); --cc-suave: var(--texto-2); --cc-linea: var(--linea); --cc-superficie: var(--fondo-2);
     --cc-foto: #C9C6C0; --cc-acento: var(--lima); --cc-sobre-acento: var(--fondo); --cc-chip-activo: var(--lima); --cc-sobre-chip: var(--fondo);
@@ -279,6 +312,7 @@
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
+    .kits { grid-template-columns: 1fr; }
     .cats, .mayoreo, .pie__caja, .bloques { grid-template-columns: 1fr; }
     .pasos, .niveles { grid-template-columns: 1fr; }
     .mayoreo .imagen { min-height: 16rem; order: -1; }
@@ -302,6 +336,7 @@
     .hero h1 { font-size: clamp(2.3rem, 13vw, 4rem); }
     .acciones .boton { width: 100%; justify-content: space-between; }
     .grid { grid-template-columns: 1fr; }
+    .kit { padding: 1.2rem 1rem 1rem; }
     .mayoreo ul { grid-template-columns: 1fr; }
     .mayoreo .boton, .pie .boton, .decants .boton, .cierre-socios .boton { width: 100%; justify-content: space-between; }
     .cat .pie-cat { padding: 1.1rem 1.1rem 1.2rem 1.3rem; }
@@ -324,6 +359,7 @@
       <a class="marca" href="#inicio"><img src="img/logo-essence.jpg" alt=""><b>Essence &amp; Co<small>perfumes originales</small></b></a>
       <nav class="menu" id="menu" aria-label="Principal">
         <a class="activo" href="#inicio">inicio</a>
+        <a href="#kits">kits</a>
         <a href="#pedidos">más pedidos</a>
         <a href="#casas">casas</a>
         <a href="#catalogo">catálogo</a>
@@ -384,6 +420,15 @@
         <li>Te atiende una persona por WhatsApp</li>
       </ul>
     </div>
+
+    <!-- 2.5 · KITS PARA REVENDEDORES (datos en catalogo/kits.json → kits.js) -->
+    <section class="seccion" id="kits">
+      <div class="envoltura">
+        <div class="cabeza"><h2>Kits para empezar a revender</h2><p>Perfumes originales que más se venden, a precio de mayoreo. Cada kit incluye 2 decants de regalo para que tus clientes prueben.</p></div>
+        <ul class="kits" id="lista-kits"></ul>
+        <p class="kits-nota">Algunos perfumes se surten sobre pedido (3 a 7 días).</p>
+      </div>
+    </section>
 
     <!-- 3 · LOS MÁS PEDIDOS -->
     <section class="seccion" id="pedidos">
@@ -604,8 +649,9 @@
   </footer>
 
 <script src="catalogo/productos.js?v=precios-2026-12-01"></script>
+<script src="catalogo/kits.js?v=1"></script>
 <script src="catalogo/stock.js?v=vivo-1"></script>
-<script src="catalogo/catalogo.js?v=analitica-1"></script>
+<script src="catalogo/catalogo.js?v=kits-1"></script>
 <script>
   /* ====== EDITA AQUÍ ====== */
   const WHATSAPP = "524761102899";
@@ -638,6 +684,34 @@
         <a class="boton boton--ciruela" href="${wa(C.mensaje(p))}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nombre)} por WhatsApp">Pedir por WhatsApp ${flecha}</a>
       </div>
     </li>`).join("");
+  // Kits para revendedores: cada uno entra al carrito como una sola línea
+  const KITS = (window.KITS_ESSENCE || []);
+  document.getElementById("lista-kits").innerHTML = KITS.map((k, i) => `
+    <li class="kit sube${k.destacado ? " kit--destacado" : ""}" style="--d:${(i % 2) * .1}s">
+      <div class="kit-etqs"><span class="etiqueta">−${k.descuento_pct}%</span>${k.destacado ? '<span class="etiqueta etiqueta--lima">MÁS ELEGIDO</span>' : ""}</div>
+      <div><h3>${esc(k.nombre)}</h3><p class="kit-sub">${esc(k.subtitulo)}${/\d+\s*piezas/i.test(k.subtitulo) ? "" : ` · ${k.piezas} perfumes`}</p></div>
+      <ul class="kit-items">${k.items.map(it => `
+        <li><span class="mini${it.img ? "" : " vacia"}">${it.img ? `<img src="catalogo/img/${it.img}" alt="" loading="lazy">` : ""}</span>
+          <span><b>${esc(it.nombre)}</b><small>${esc(it.marca)}</small></span>${it.cantidad > 1 ? `<em>× ${it.cantidad}</em>` : ""}</li>`).join("")}
+      </ul>
+      <dl class="kit-precio">
+        <dt>Valor</dt><dd class="valor">${C.precio(k.valor)}</dd>
+        <dt>Tú pagas</dt><dd class="pagas">${C.precio(k.precio)}</dd>
+        <dd class="ahorro">Ahorras ${C.precio(k.ahorras)}</dd>
+      </dl>
+      <p class="kit-ganancia">💰 Los revendes en ~${C.precio(k.reventa_sugerida)} → <b>ganas ~${C.precio(k.ganancia_revendedor)}</b></p>
+      <p class="kit-bono">🎁 Incluye 2 decants de regalo + fotos para tus redes</p>
+      <button type="button" class="boton boton--ciruela" data-kit="${esc(k.id)}"><span>Quiero el ${esc(k.nombre)}</span> ${flecha}</button>
+    </li>`).join("");
+  document.getElementById("lista-kits").addEventListener("click", e => {
+    const b = e.target.closest("[data-kit]");
+    if (!b || !C.carrito) return;
+    C.carrito.agregar(b.dataset.kit); // también manda add_to_cart (tipo: kit) a Google Analytics
+    const t = b.querySelector("span"), antes = t.dataset.texto || t.textContent;
+    t.dataset.texto = antes; t.textContent = "Agregado al carrito ✓";
+    clearTimeout(b._t); b._t = setTimeout(() => { t.textContent = antes; }, 1600);
+  });
+
   // Cuando llega el stock en vivo, el mensaje de WhatsApp dice si es de entrega inmediata
   document.addEventListener("essence:stock", () => {
     document.querySelectorAll("#lista .boton").forEach((a, i) => { if (PERFUMES[i]) a.href = wa(C.mensaje(PERFUMES[i])); });

@@ -1,0 +1,290 @@
+[
+  {
+    "id": "kit-arabes-hombre",
+    "nombre": "Kit Árabes Hombre",
+    "subtitulo": "Para él",
+    "piezas": 5,
+    "items": [
+      {
+        "id": "armaf-odyssey-mandarin-sky",
+        "nombre": "Odyssey Mandarin Sky",
+        "marca": "Armaf",
+        "cantidad": 1
+      },
+      {
+        "id": "armaf-odyssey-mega",
+        "nombre": "Odyssey Mega",
+        "marca": "Armaf",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-asad-edp",
+        "nombre": "Asad EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-khamrah",
+        "nombre": "Khamrah",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "emper-stallion-53-edp",
+        "nombre": "Stallion 53 EDP",
+        "marca": "Emper",
+        "cantidad": 1
+      }
+    ],
+    "valor": 3185,
+    "precio": 2900,
+    "ahorras": 285,
+    "descuento_pct": 9,
+    "reventa_sugerida": 3550,
+    "ganancia_revendedor": 650,
+    "destacado": false
+  },
+  {
+    "id": "kit-arabes-mujer",
+    "nombre": "Kit Árabes Mujer",
+    "subtitulo": "Para ella",
+    "piezas": 5,
+    "items": [
+      {
+        "id": "lattafa-yara-candy-edp",
+        "nombre": "Yara Candy EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-tous-edp",
+        "nombre": "Yara Tous EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-eclaire",
+        "nombre": "Eclaire",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-edp",
+        "nombre": "Yara EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-khamrah",
+        "nombre": "Khamrah",
+        "marca": "Lattafa",
+        "cantidad": 1
+      }
+    ],
+    "valor": 3280,
+    "precio": 2980,
+    "ahorras": 300,
+    "descuento_pct": 9,
+    "reventa_sugerida": 3850,
+    "ganancia_revendedor": 870,
+    "destacado": false
+  },
+  {
+    "id": "kit-mas-vendidos",
+    "nombre": "Kit Más Vendidos",
+    "subtitulo": "Mixto",
+    "piezas": 5,
+    "items": [
+      {
+        "id": "armaf-odyssey-mandarin-sky",
+        "nombre": "Odyssey Mandarin Sky",
+        "marca": "Armaf",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-asad-edp",
+        "nombre": "Asad EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-candy-edp",
+        "nombre": "Yara Candy EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-khamrah",
+        "nombre": "Khamrah",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-eclaire",
+        "nombre": "Eclaire",
+        "marca": "Lattafa",
+        "cantidad": 1
+      }
+    ],
+    "valor": 3270,
+    "precio": 2970,
+    "ahorras": 300,
+    "descuento_pct": 9,
+    "reventa_sugerida": 3850,
+    "ganancia_revendedor": 880,
+    "destacado": true
+  },
+  {
+    "id": "kit-economico",
+    "nombre": "Kit Económico",
+    "subtitulo": "La entrada más baja",
+    "piezas": 5,
+    "items": [
+      {
+        "id": "lattafa-asad-zanzibar",
+        "nombre": "Asad Zanzibar",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "emper-stallion-53-edp",
+        "nombre": "Stallion 53 EDP",
+        "marca": "Emper",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-tous-edp",
+        "nombre": "Yara Tous EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-badee-al-oud-for-glory-edp",
+        "nombre": "Badee Al Oud For Glory EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-asad-edp",
+        "nombre": "Asad EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      }
+    ],
+    "valor": 2660,
+    "precio": 2535,
+    "ahorras": 125,
+    "descuento_pct": 5,
+    "reventa_sugerida": 3350,
+    "ganancia_revendedor": 815,
+    "destacado": false
+  },
+  {
+    "id": "kit-dulces",
+    "nombre": "Kit Dulces",
+    "subtitulo": "Gourmand",
+    "piezas": 5,
+    "items": [
+      {
+        "id": "lattafa-khamrah",
+        "nombre": "Khamrah",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-khamrah-qahwa",
+        "nombre": "Khamrah Qahwa",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-candy-edp",
+        "nombre": "Yara Candy EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-eclaire",
+        "nombre": "Eclaire",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "emper-stallion-53-edp",
+        "nombre": "Stallion 53 EDP",
+        "marca": "Emper",
+        "cantidad": 1
+      }
+    ],
+    "valor": 3185,
+    "precio": 2950,
+    "ahorras": 235,
+    "descuento_pct": 7,
+    "reventa_sugerida": 3850,
+    "ganancia_revendedor": 900,
+    "destacado": false
+  },
+  {
+    "id": "kit-emprendedor",
+    "nombre": "Kit Emprendedor",
+    "subtitulo": "10 piezas · el más completo",
+    "piezas": 10,
+    "items": [
+      {
+        "id": "armaf-odyssey-mandarin-sky",
+        "nombre": "Odyssey Mandarin Sky",
+        "marca": "Armaf",
+        "cantidad": 2
+      },
+      {
+        "id": "armaf-odyssey-mega",
+        "nombre": "Odyssey Mega",
+        "marca": "Armaf",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-asad-edp",
+        "nombre": "Asad EDP",
+        "marca": "Lattafa",
+        "cantidad": 2
+      },
+      {
+        "id": "lattafa-khamrah",
+        "nombre": "Khamrah",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-candy-edp",
+        "nombre": "Yara Candy EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-yara-tous-edp",
+        "nombre": "Yara Tous EDP",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "lattafa-eclaire",
+        "nombre": "Eclaire",
+        "marca": "Lattafa",
+        "cantidad": 1
+      },
+      {
+        "id": "emper-stallion-53-edp",
+        "nombre": "Stallion 53 EDP",
+        "marca": "Emper",
+        "cantidad": 1
+      }
+    ],
+    "valor": 6365,
+    "precio": 5790,
+    "ahorras": 575,
+    "descuento_pct": 9,
+    "reventa_sugerida": 7400,
+    "ganancia_revendedor": 1610,
+    "destacado": false
+  }
+]
