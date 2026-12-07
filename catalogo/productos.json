@@ -1164,23 +1164,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 840
+          "precio_por_pieza": 755
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 795
+          "precio_por_pieza": 715
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 765
+          "precio_por_pieza": 690
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 750
+          "precio_por_pieza": 670
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 735
+          "precio_por_pieza": 655
         }
       ],
       "estado": "disponible",
@@ -1221,23 +1221,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 565
+          "precio_por_pieza": 520
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 535
+          "precio_por_pieza": 500
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 515
+          "precio_por_pieza": 485
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 505
+          "precio_por_pieza": 475
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 495
+          "precio_por_pieza": 465
         }
       ],
       "estado": "disponible",
@@ -1279,23 +1279,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 875
+          "precio_por_pieza": 795
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 830
+          "precio_por_pieza": 750
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 800
+          "precio_por_pieza": 725
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 780
+          "precio_por_pieza": 710
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 765
+          "precio_por_pieza": 690
         }
       ],
       "estado": "disponible",
@@ -1337,23 +1337,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 580
+          "precio_por_pieza": 535
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 550
+          "precio_por_pieza": 510
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 495
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 520
+          "precio_por_pieza": 485
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 505
+          "precio_por_pieza": 475
         }
       ],
       "estado": "disponible",
@@ -1395,23 +1395,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 960
+          "precio_por_pieza": 880
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 910
+          "precio_por_pieza": 835
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 875
+          "precio_por_pieza": 805
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 855
+          "precio_por_pieza": 785
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 840
+          "precio_por_pieza": 765
         }
       ],
       "estado": "disponible",
@@ -1452,23 +1452,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 805
+          "precio_por_pieza": 725
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 765
+          "precio_por_pieza": 685
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 735
+          "precio_por_pieza": 660
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 720
+          "precio_por_pieza": 645
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 705
+          "precio_por_pieza": 630
         }
       ],
       "estado": "disponible",
@@ -1509,23 +1509,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 890
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 845
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 810
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 765
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 740
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 795
+          "precio_por_pieza": 720
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 775
+          "precio_por_pieza": 705
         }
       ],
       "estado": "disponible",
@@ -1625,23 +1625,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1005
+          "precio_por_pieza": 920
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 950
+          "precio_por_pieza": 875
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 915
+          "precio_por_pieza": 850
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 895
+          "precio_por_pieza": 830
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 875
+          "precio_por_pieza": 810
         }
       ],
       "estado": "disponible",
@@ -1683,23 +1683,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1265
+          "precio_por_pieza": 1140
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1200
+          "precio_por_pieza": 1080
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1155
+          "precio_por_pieza": 1045
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1130
+          "precio_por_pieza": 1020
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1105
+          "precio_por_pieza": 1000
         }
       ],
       "estado": "disponible",
@@ -1740,23 +1740,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 750
+          "precio_por_pieza": 675
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 710
+          "precio_por_pieza": 640
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 685
+          "precio_por_pieza": 615
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 670
+          "precio_por_pieza": 600
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 655
+          "precio_por_pieza": 590
         }
       ],
       "estado": "disponible",
@@ -1797,23 +1797,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1265
+          "precio_por_pieza": 1140
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1200
+          "precio_por_pieza": 1080
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1155
+          "precio_por_pieza": 1045
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1130
+          "precio_por_pieza": 1020
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1105
+          "precio_por_pieza": 1000
         }
       ],
       "estado": "disponible",
@@ -1854,23 +1854,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1010
+          "precio_por_pieza": 925
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 955
+          "precio_por_pieza": 880
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 920
+          "precio_por_pieza": 855
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 900
+          "precio_por_pieza": 840
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 880
+          "precio_por_pieza": 815
         }
       ],
       "estado": "disponible",
@@ -1911,23 +1911,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1265
+          "precio_por_pieza": 1135
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1200
+          "precio_por_pieza": 1075
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1155
+          "precio_por_pieza": 1040
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1130
+          "precio_por_pieza": 1020
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1105
+          "precio_por_pieza": 995
         }
       ],
       "estado": "disponible",
@@ -1968,23 +1968,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1975
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 1870
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 1800
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 1710
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1650
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 1760
+          "precio_por_pieza": 1610
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1720
+          "precio_por_pieza": 1570
         }
       ],
       "estado": "disponible",
@@ -2026,23 +2026,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2150
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 2035
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 1960
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 1865
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1805
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 1915
+          "precio_por_pieza": 1765
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1875
+          "precio_por_pieza": 1730
         }
       ],
       "estado": "disponible",
@@ -2084,23 +2084,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2195
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 2075
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 2000
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 1900
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 1845
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 1955
+          "precio_por_pieza": 1805
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1910
+          "precio_por_pieza": 1765
         }
       ],
       "estado": "disponible",
@@ -2142,23 +2142,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2415
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 2285
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 2200
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 2090
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 2020
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 2150
+          "precio_por_pieza": 1980
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 2105
+          "precio_por_pieza": 1935
         }
       ],
       "estado": "disponible",
@@ -2200,23 +2200,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2760
+          "precio_por_pieza": 2485
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 2610
+          "precio_por_pieza": 2360
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 2515
+          "precio_por_pieza": 2285
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 2460
+          "precio_por_pieza": 2235
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 2405
+          "precio_por_pieza": 2185
         }
       ],
       "estado": "disponible",
@@ -2258,23 +2258,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 3055
+          "precio_por_pieza": 2775
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 2890
+          "precio_por_pieza": 2625
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 2785
+          "precio_por_pieza": 2535
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 2720
+          "precio_por_pieza": 2470
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 2660
+          "precio_por_pieza": 2415
         }
       ],
       "estado": "disponible",
@@ -2316,23 +2316,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 650
+          "precio_por_pieza": 585
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 615
+          "precio_por_pieza": 560
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 595
+          "precio_por_pieza": 545
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 580
+          "precio_por_pieza": 535
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 570
+          "precio_por_pieza": 520
         }
       ],
       "estado": "disponible",
@@ -2373,23 +2373,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 580
+          "precio_por_pieza": 535
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 550
+          "precio_por_pieza": 510
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 495
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 520
+          "precio_por_pieza": 485
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 505
+          "precio_por_pieza": 475
         }
       ],
       "estado": "disponible",
@@ -2430,23 +2430,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 755
+          "precio_por_pieza": 680
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 715
+          "precio_por_pieza": 645
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 690
+          "precio_por_pieza": 620
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 675
+          "precio_por_pieza": 605
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 660
+          "precio_por_pieza": 590
         }
       ],
       "estado": "disponible",
@@ -2486,23 +2486,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 585
+          "precio_por_pieza": 540
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 555
+          "precio_por_pieza": 515
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 535
+          "precio_por_pieza": 500
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 525
+          "precio_por_pieza": 490
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 510
+          "precio_por_pieza": 480
         }
       ],
       "estado": "disponible",
@@ -2544,23 +2544,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1300
+          "precio_por_pieza": 1170
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1230
+          "precio_por_pieza": 1105
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1185
+          "precio_por_pieza": 1070
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1160
+          "precio_por_pieza": 1045
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1135
+          "precio_por_pieza": 1025
         }
       ],
       "estado": "disponible",
@@ -2601,23 +2601,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1705
+          "precio_por_pieza": 1535
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1615
+          "precio_por_pieza": 1450
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1555
+          "precio_por_pieza": 1395
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1520
+          "precio_por_pieza": 1365
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1485
+          "precio_por_pieza": 1330
         }
       ],
       "estado": "disponible",
@@ -2716,23 +2716,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 495
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 470
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 455
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 435
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 425
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 445
+          "precio_por_pieza": 420
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 435
+          "precio_por_pieza": 410
         }
       ],
       "estado": "disponible",
@@ -2774,23 +2774,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 865
+          "precio_por_pieza": 780
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 820
+          "precio_por_pieza": 740
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 790
+          "precio_por_pieza": 710
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 770
+          "precio_por_pieza": 695
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 755
+          "precio_por_pieza": 675
         }
       ],
       "estado": "disponible",
@@ -2832,23 +2832,23 @@
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 895
-        },
-        {
-          "piezas": "15-24",
-          "precio_por_pieza": 850
-        },
-        {
-          "piezas": "25-49",
           "precio_por_pieza": 815
         },
         {
+          "piezas": "15-24",
+          "precio_por_pieza": 770
+        },
+        {
+          "piezas": "25-49",
+          "precio_por_pieza": 745
+        },
+        {
           "piezas": "50-99",
-          "precio_por_pieza": 800
+          "precio_por_pieza": 725
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 780
+          "precio_por_pieza": 705
         }
       ],
       "estado": "disponible",
