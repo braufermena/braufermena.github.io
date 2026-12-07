@@ -24,11 +24,17 @@
     if (promesa) return promesa;
     var control = "AbortController" in window ? new AbortController() : null;
     var reloj = control && setTimeout(function () { control.abort(); }, 8000);
-    promesa = fetch(SB_URL + "/rest/v1/stock_publico?select=id,frascos,decant,precio5,precio10,updated_at", {
-      headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
-      cache: "no-store",
-      signal: control ? control.signal : undefined
-    })
+    // precios_sp: escala sobre pedido que manda Mi stock cuando un perfume queda en 0 frascos.
+    // Si la columna todavía no existe en Supabase, se lee como antes.
+    const pedir = function (columnas) {
+      return fetch(SB_URL + "/rest/v1/stock_publico?select=" + columnas, {
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY },
+        cache: "no-store",
+        signal: control ? control.signal : undefined
+      });
+    };
+    promesa = pedir("id,frascos,decant,precio5,precio10,precios_sp,updated_at")
+      .then(function (r) { return r.ok ? r : pedir("id,frascos,decant,precio5,precio10,updated_at"); })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (filas) {
         if (!Array.isArray(filas) || !filas.length) return guardado();

@@ -673,10 +673,10 @@
     </div>
   </footer>
 
-<script src="catalogo/productos.js?v=precios-2026-12-01"></script>
+<script src="catalogo/productos.js?v=precios-sp-1"></script>
 <script src="catalogo/kits.js?v=2"></script>
-<script src="catalogo/stock.js?v=vivo-1"></script>
-<script src="catalogo/catalogo.js?v=kits-1"></script>
+<script src="catalogo/stock.js?v=precios-sp-1"></script>
+<script src="catalogo/catalogo.js?v=precios-sp-1"></script>
 <script>
   /* ====== EDITA AQUÍ ====== */
   const WHATSAPP = "524761102899";
@@ -740,6 +740,8 @@
   // Cuando llega el stock en vivo, el mensaje de WhatsApp dice si es de entrega inmediata
   document.addEventListener("essence:stock", () => {
     document.querySelectorAll("#lista .boton").forEach((a, i) => { if (PERFUMES[i]) a.href = wa(C.mensaje(PERFUMES[i])); });
+    // Si un perfume quedó en 0 frascos, su precio pasa al de sobre pedido que manda Mi stock
+    document.querySelectorAll("#lista .precio").forEach((el, i) => { if (PERFUMES[i]) el.textContent = C.precio(PERFUMES[i].precio); });
   });
   document.querySelectorAll("a[data-wa]").forEach(a => { a.href = wa(MENSAJES[a.dataset.wa]); a.target = "_blank"; a.rel = "noopener"; });
 

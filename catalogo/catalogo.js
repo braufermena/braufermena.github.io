@@ -26,10 +26,22 @@
 
   /* ---------- stock en vivo (catalogo/stock.js). Sin datos, todo funciona como antes ---------- */
   var STOCK = null; // { id: fila } cuando hay datos de Mi stock
+  var NIVELES6 = ["1-4", "5-14", "15-24", "25-49", "50-99", "100+"];
   function ponerStock(filas) {
     if (!filas || !filas.length) return;
     STOCK = {};
     filas.forEach(function (f) { if (f && f.id) STOCK[f.id] = f; });
+    // Con 0 frascos, Mi stock manda su escala sobre pedido (precios_sp): se muestra esa en lugar de la de productos.js.
+    // Si vuelve a haber frascos, regresa su precio de siempre.
+    P.forEach(function (p) {
+      if (p._orig) { p.precio = p._orig.precio; p.mayoreo = p._orig.mayoreo; delete p._orig; }
+      var f = STOCK[p.id], sp = f && f.precios_sp;
+      if (f && !(f.frascos > 0) && Array.isArray(sp) && sp.length === 6 && +sp[0] > 0) {
+        p._orig = { precio: p.precio, mayoreo: p.mayoreo };
+        p.precio = +sp[0];
+        p.mayoreo = NIVELES6.map(function (n, i) { return [n, +sp[i] || +sp[0]]; });
+      }
+    });
   }
   // Perfumes que no tenemos en stock y se piden al proveedor (catalogo/sobre-pedido.json)
   function sobrePedido(p) { return p.entrega === "sobre_pedido"; }

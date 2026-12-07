@@ -1156,31 +1156,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 750,
+      "precio": 840,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 750
+          "precio_por_pieza": 840
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 750
+          "precio_por_pieza": 840
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 710
+          "precio_por_pieza": 795
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 685
+          "precio_por_pieza": 765
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 670
+          "precio_por_pieza": 750
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 655
+          "precio_por_pieza": 735
         }
       ],
       "estado": "disponible",
@@ -1213,31 +1213,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 520,
+      "precio": 565,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 520
+          "precio_por_pieza": 565
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 520
+          "precio_por_pieza": 565
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 495
+          "precio_por_pieza": 535
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 480
+          "precio_por_pieza": 515
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 470
+          "precio_por_pieza": 505
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 465
+          "precio_por_pieza": 495
         }
       ],
       "estado": "disponible",
@@ -1271,31 +1271,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 795,
+      "precio": 875,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 795
+          "precio_por_pieza": 875
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 795
+          "precio_por_pieza": 875
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 750
+          "precio_por_pieza": 830
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 725
+          "precio_por_pieza": 800
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 705
+          "precio_por_pieza": 780
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 690
+          "precio_por_pieza": 765
         }
       ],
       "estado": "disponible",
@@ -1329,31 +1329,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 530,
+      "precio": 580,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 580
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 580
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 510
+          "precio_por_pieza": 550
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 495
+          "precio_por_pieza": 530
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 485
+          "precio_por_pieza": 520
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 475
+          "precio_por_pieza": 505
         }
       ],
       "estado": "disponible",
@@ -1387,31 +1387,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 875,
+      "precio": 960,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 875
+          "precio_por_pieza": 960
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 875
+          "precio_por_pieza": 960
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 835
+          "precio_por_pieza": 910
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 805
+          "precio_por_pieza": 875
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 785
+          "precio_por_pieza": 855
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 765
+          "precio_por_pieza": 840
         }
       ],
       "estado": "disponible",
@@ -1444,31 +1444,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "106 ml",
-      "precio": 725,
+      "precio": 805,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 725
+          "precio_por_pieza": 805
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 725
+          "precio_por_pieza": 805
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 685
+          "precio_por_pieza": 765
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 660
+          "precio_por_pieza": 735
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 645
+          "precio_por_pieza": 720
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 630
+          "precio_por_pieza": 705
         }
       ],
       "estado": "disponible",
@@ -1501,31 +1501,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 810,
+      "precio": 890,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 810
+          "precio_por_pieza": 890
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 810
+          "precio_por_pieza": 890
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 765
+          "precio_por_pieza": 845
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 735
+          "precio_por_pieza": 810
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 720
+          "precio_por_pieza": 795
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 700
+          "precio_por_pieza": 775
         }
       ],
       "estado": "disponible",
@@ -1617,31 +1617,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 915,
+      "precio": 1005,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 915
+          "precio_por_pieza": 1005
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 915
+          "precio_por_pieza": 1005
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 875
+          "precio_por_pieza": 950
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 845
+          "precio_por_pieza": 915
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 830
+          "precio_por_pieza": 895
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 805
+          "precio_por_pieza": 875
         }
       ],
       "estado": "disponible",
@@ -1675,31 +1675,31 @@
       "genero": "Hombre",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 1140,
+      "precio": 1265,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1140
+          "precio_por_pieza": 1265
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1140
+          "precio_por_pieza": 1265
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1075
+          "precio_por_pieza": 1200
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1040
+          "precio_por_pieza": 1155
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1020
+          "precio_por_pieza": 1130
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1000
+          "precio_por_pieza": 1105
         }
       ],
       "estado": "disponible",
@@ -1732,31 +1732,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "125 ml",
-      "precio": 675,
+      "precio": 750,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 675
+          "precio_por_pieza": 750
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 675
+          "precio_por_pieza": 750
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 635
+          "precio_por_pieza": 710
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 615
+          "precio_por_pieza": 685
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 600
+          "precio_por_pieza": 670
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 585
+          "precio_por_pieza": 655
         }
       ],
       "estado": "disponible",
@@ -1789,31 +1789,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1240,
+      "precio": 1265,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1240
+          "precio_por_pieza": 1265
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1240
+          "precio_por_pieza": 1265
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1075
+          "precio_por_pieza": 1200
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1040
+          "precio_por_pieza": 1155
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1020
+          "precio_por_pieza": 1130
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1000
+          "precio_por_pieza": 1105
         }
       ],
       "estado": "disponible",
@@ -1846,31 +1846,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1050,
+      "precio": 1010,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1050
+          "precio_por_pieza": 1010
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1050
+          "precio_por_pieza": 1010
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 880
+          "precio_por_pieza": 955
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 855
+          "precio_por_pieza": 920
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 835
+          "precio_por_pieza": 900
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 815
+          "precio_por_pieza": 880
         }
       ],
       "estado": "disponible",
@@ -1903,31 +1903,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1135,
+      "precio": 1265,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1135
+          "precio_por_pieza": 1265
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1135
+          "precio_por_pieza": 1265
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1070
+          "precio_por_pieza": 1200
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1040
+          "precio_por_pieza": 1155
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1015
+          "precio_por_pieza": 1130
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 995
+          "precio_por_pieza": 1105
         }
       ],
       "estado": "disponible",
@@ -1960,31 +1960,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1800,
+      "precio": 1975,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1800
+          "precio_por_pieza": 1975
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1800
+          "precio_por_pieza": 1975
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1710
+          "precio_por_pieza": 1870
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1650
+          "precio_por_pieza": 1800
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1610
+          "precio_por_pieza": 1760
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1570
+          "precio_por_pieza": 1720
         }
       ],
       "estado": "disponible",
@@ -2018,31 +2018,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "150 ml",
-      "precio": 1980,
+      "precio": 2150,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1980
+          "precio_por_pieza": 2150
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1980
+          "precio_por_pieza": 2150
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1860
+          "precio_por_pieza": 2035
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1805
+          "precio_por_pieza": 1960
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1765
+          "precio_por_pieza": 1915
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1725
+          "precio_por_pieza": 1875
         }
       ],
       "estado": "disponible",
@@ -2076,31 +2076,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "125 ml",
-      "precio": 2000,
+      "precio": 2195,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 2000
+          "precio_por_pieza": 2195
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2000
+          "precio_por_pieza": 2195
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1900
+          "precio_por_pieza": 2075
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1840
+          "precio_por_pieza": 2000
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1800
+          "precio_por_pieza": 1955
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1760
+          "precio_por_pieza": 1910
         }
       ],
       "estado": "disponible",
@@ -2134,31 +2134,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "125 ml",
-      "precio": 2350,
+      "precio": 2415,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 2350
+          "precio_por_pieza": 2415
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2350
+          "precio_por_pieza": 2415
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 2085
+          "precio_por_pieza": 2285
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 2020
+          "precio_por_pieza": 2200
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1975
+          "precio_por_pieza": 2150
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1930
+          "precio_por_pieza": 2105
         }
       ],
       "estado": "disponible",
@@ -2192,31 +2192,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 2485,
+      "precio": 2760,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 2485
+          "precio_por_pieza": 2760
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2485
+          "precio_por_pieza": 2760
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 2360
+          "precio_por_pieza": 2610
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 2280
+          "precio_por_pieza": 2515
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 2230
+          "precio_por_pieza": 2460
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 2180
+          "precio_por_pieza": 2405
         }
       ],
       "estado": "disponible",
@@ -2250,31 +2250,31 @@
       "genero": "Hombre",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 2850,
+      "precio": 3055,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 2850
+          "precio_por_pieza": 3055
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 2850
+          "precio_por_pieza": 3055
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 2620
+          "precio_por_pieza": 2890
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 2530
+          "precio_por_pieza": 2785
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 2470
+          "precio_por_pieza": 2720
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 2415
+          "precio_por_pieza": 2660
         }
       ],
       "estado": "disponible",
@@ -2308,31 +2308,31 @@
       "genero": "Mujer",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 585,
+      "precio": 650,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 585
+          "precio_por_pieza": 650
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 585
+          "precio_por_pieza": 650
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 555
+          "precio_por_pieza": 615
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 540
+          "precio_por_pieza": 595
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 580
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 520
+          "precio_por_pieza": 570
         }
       ],
       "estado": "disponible",
@@ -2365,31 +2365,31 @@
       "genero": "Mujer",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 530,
+      "precio": 580,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 580
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 530
+          "precio_por_pieza": 580
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 505
+          "precio_por_pieza": 550
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 495
+          "precio_por_pieza": 530
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 485
+          "precio_por_pieza": 520
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 475
+          "precio_por_pieza": 505
         }
       ],
       "estado": "disponible",
@@ -2422,31 +2422,31 @@
       "genero": "Mujer",
       "tipo": "Árabe",
       "tamano": "100 ml",
-      "precio": 680,
+      "precio": 755,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 680
+          "precio_por_pieza": 755
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 680
+          "precio_por_pieza": 755
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 640
+          "precio_por_pieza": 715
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 620
+          "precio_por_pieza": 690
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 600
+          "precio_por_pieza": 675
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 590
+          "precio_por_pieza": 660
         }
       ],
       "estado": "disponible",
@@ -2478,31 +2478,31 @@
       "genero": "Mujer",
       "tipo": "Árabe",
       "tamano": "105 ml",
-      "precio": 535,
+      "precio": 585,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 535
+          "precio_por_pieza": 585
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 535
+          "precio_por_pieza": 585
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 510
+          "precio_por_pieza": 555
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 495
+          "precio_por_pieza": 535
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 485
+          "precio_por_pieza": 525
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 480
+          "precio_por_pieza": 510
         }
       ],
       "estado": "disponible",
@@ -2536,31 +2536,31 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 1290,
+      "precio": 1300,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1290
+          "precio_por_pieza": 1300
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1290
+          "precio_por_pieza": 1300
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1105
+          "precio_por_pieza": 1230
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1065
+          "precio_por_pieza": 1185
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1045
+          "precio_por_pieza": 1160
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1020
+          "precio_por_pieza": 1135
         }
       ],
       "estado": "disponible",
@@ -2593,31 +2593,31 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "80 ml",
-      "precio": 1650,
+      "precio": 1705,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 1650
+          "precio_por_pieza": 1705
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 1650
+          "precio_por_pieza": 1705
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 1445
+          "precio_por_pieza": 1615
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 1395
+          "precio_por_pieza": 1555
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 1360
+          "precio_por_pieza": 1520
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 1325
+          "precio_por_pieza": 1485
         }
       ],
       "estado": "disponible",
@@ -2720,19 +2720,19 @@
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 435
+          "precio_por_pieza": 470
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 425
+          "precio_por_pieza": 455
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 415
+          "precio_por_pieza": 445
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 405
+          "precio_por_pieza": 435
         }
       ],
       "estado": "disponible",
@@ -2766,31 +2766,31 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 780,
+      "precio": 865,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 780
+          "precio_por_pieza": 865
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 780
+          "precio_por_pieza": 865
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 735
+          "precio_por_pieza": 820
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 710
+          "precio_por_pieza": 790
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 690
+          "precio_por_pieza": 770
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 675
+          "precio_por_pieza": 755
         }
       ],
       "estado": "disponible",
@@ -2824,31 +2824,31 @@
       "genero": "Mujer",
       "tipo": "Diseñador",
       "tamano": "100 ml",
-      "precio": 815,
+      "precio": 895,
       "precios_mayoreo": [
         {
           "piezas": "1-4",
-          "precio_por_pieza": 815
+          "precio_por_pieza": 895
         },
         {
           "piezas": "5-14",
-          "precio_por_pieza": 815
+          "precio_por_pieza": 895
         },
         {
           "piezas": "15-24",
-          "precio_por_pieza": 770
+          "precio_por_pieza": 850
         },
         {
           "piezas": "25-49",
-          "precio_por_pieza": 740
+          "precio_por_pieza": 815
         },
         {
           "piezas": "50-99",
-          "precio_por_pieza": 720
+          "precio_por_pieza": 800
         },
         {
           "piezas": "100+",
-          "precio_por_pieza": 705
+          "precio_por_pieza": 780
         }
       ],
       "estado": "disponible",
