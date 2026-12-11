@@ -180,11 +180,6 @@
   .card .boton { grid-column: 1 / -1; align-self: end; margin-top: 1.2rem; justify-content: space-between; min-height: 3.2rem; font-size: 14px; }
   .card .boton i { width: 2.3rem; height: 2.3rem; }
 
-  /* Banner del sorteo */
-  .sorteo-banner { display: block; padding: .55rem var(--lado); background: var(--lima); color: var(--fondo); text-align: center; font-size: 14px; font-weight: 500; line-height: 1.35; }
-  .sorteo-banner b { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  .sorteo-banner:hover b { text-decoration-thickness: 2px; }
-  .sorteo-banner[hidden] { display: none; }
 
   /* Kits para revendedores */
   .kits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
@@ -376,15 +371,12 @@
 </script>
 </head>
 <body>
-  <!-- Banner del sorteo: se quita solo cuando el registro cierra (sorteo_config en Supabase) -->
-  <a class="sorteo-banner" id="sorteo-banner" href="sorteo/">🎁 Sorteo de Navidad: gana un perfume <span aria-hidden="true">→</span> <b>Participa</b></a>
   <header class="barra">
     <div class="envoltura">
       <a class="marca" href="#inicio"><img src="img/logo-essence.jpg" alt=""><b>Essence &amp; Co<small>perfumes originales</small></b></a>
       <nav class="menu" id="menu" aria-label="Principal">
         <a class="activo" href="#inicio">inicio</a>
         <a href="#kits">kits</a>
-        <a href="sorteo/">sorteo</a>
         <a href="#pedidos">más pedidos</a>
         <a href="#casas">casas</a>
         <a href="#catalogo">catálogo</a>
@@ -744,18 +736,6 @@
     document.querySelectorAll("#lista .precio").forEach((el, i) => { if (PERFUMES[i]) el.textContent = C.precio(PERFUMES[i].precio); });
   });
   document.querySelectorAll("a[data-wa]").forEach(a => { a.href = wa(MENSAJES[a.dataset.wa]); a.target = "_blank"; a.rel = "noopener"; });
-
-  // Banner del sorteo: se ve mientras el registro esté abierto (si Supabase no responde, se guía por la fecha)
-  (function () {
-    const banner = document.getElementById("sorteo-banner");
-    const cierra = fecha => Date.now() > new Date(fecha).getTime();
-    if (cierra("2026-12-20T20:00:00-06:00")) banner.hidden = true;
-    const llave = "sb_publishable_mW0WOCJs7Rb0DbAoLDbRCQ_YcFtcWV5";
-    fetch("https://edhbznlotzeoyujkwlkg.supabase.co/rest/v1/sorteo_config?select=abierto,fecha_sorteo&limit=1", { headers: { apikey: llave, Authorization: "Bearer " + llave } })
-      .then(r => r.ok ? r.json() : null)
-      .then(f => { if (f && f[0]) banner.hidden = !f[0].abierto || cierra(f[0].fecha_sorteo); })
-      .catch(() => {});
-  })();
 
   // Menú en panel (celular y tableta)
   const botonMenu = document.querySelector(".abrir-menu"), panel = document.getElementById("menu");
